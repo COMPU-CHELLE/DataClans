@@ -1,0 +1,488 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+        sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --background: #f5f3fb;
+    --foreground: #1b1730;
+    --card: #ffffff;
+    --card-foreground: #1b1730;
+    --popover: #ffffff;
+    --popover-foreground: #1b1730;
+    --primary: #6d28d9;
+    --primary-foreground: #ffffff;
+    --secondary: #ede7fb;
+    --secondary-foreground: #1b1730;
+    --muted: #ede7fb;
+    --muted-foreground: #6a6485;
+    --accent: #ede7fb;
+    --accent-foreground: #1b1730;
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --border: #d9d3ec;
+    --input: #d9d3ec;
+    --ring: #6d28d9;
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --radius: 0.625rem;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #1b1730;
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: #ede7fb;
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: #d9d3ec;
+    --sidebar-ring: oklch(0.87 0 0);
+}
+
+.dark {
+    --background: #0a1020;
+    --foreground: #e6ecff;
+    --card: #0f1b33;
+    --card-foreground: #e6ecff;
+    --popover: #0f1b33;
+    --popover-foreground: #e6ecff;
+    --primary: oklch(0.985 0 0);
+    --primary-foreground: #17132b;
+    --secondary: #14213f;
+    --secondary-foreground: #e6ecff;
+    --muted: #14213f;
+    --muted-foreground: #9aa9c9;
+    --accent: #172544;
+    --accent-foreground: #e6ecff;
+    --destructive: oklch(0.396 0.141 25.723);
+    --destructive-foreground: oklch(0.637 0.237 25.331);
+    --border: #27407a;
+    --input: #27407a;
+    --ring: #7c3aed;
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --sidebar: #0f1b33;
+    --sidebar-foreground: #e6ecff;
+    --sidebar-primary: oklch(0.985 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: #172544;
+    --sidebar-accent-foreground: #e6ecff;
+    --sidebar-border: #27407a;
+    --sidebar-ring: #7c3aed;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+        text-rendering: optimizeLegibility;
+    }
+}
+
+/* The existing Mythic Shadows performance console runs as a self-contained screen. */
+html:has(.mythic-app),
+html:has(.mythic-app) body,
+html:has(.mythic-app) #app {
+    height: 100%;
+    overflow: hidden;
+}
+.mythic-app {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    background: var(--background);
+}
+.dark .mythic-app {
+    --background: #0a1020;
+    --foreground: #e6ecff;
+    --card: #0b1230;
+    --card-foreground: #e6ecff;
+    --popover: #0f1b33;
+    --popover-foreground: #e6ecff;
+    --primary: #10063f;
+    --primary-foreground: #ffffff;
+    --secondary: #14213f;
+    --secondary-foreground: #e6ecff;
+    --muted: #111b35;
+    --muted-foreground: #91a6d6;
+    --accent: #172544;
+    --accent-foreground: #e6ecff;
+    --border: #27407a;
+    --input: #14213f;
+    --ring: #6446d8;
+    color-scheme: dark;
+}
+.dark .mythic-app > header {
+    background: #0f1b33;
+    border-color: #27407a;
+}
+.dark .mythic-app button:hover,
+.dark .mythic-app select:hover {
+    border-color: #5274bd;
+}
+.dark .mythic-app table tbody tr:hover {
+    background: #101c39;
+}
+.dark .mythic-app .mythic-sheet summary:hover {
+    background: #101c39;
+}
+.dark .mythic-app input:not([type='checkbox']):not([type='color']):focus,
+.dark .mythic-app select:focus,
+.dark .mythic-app textarea:focus {
+    border-color: #7057e8;
+    outline: 2px solid #7057e855;
+    outline-offset: 1px;
+}
+.mythic-attendance thead th {
+    border-color: color-mix(in srgb, var(--primary-foreground) 18%, transparent);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    text-align: center;
+    vertical-align: middle;
+}
+.mythic-attendance thead th:first-child {
+    text-align: left;
+}
+.mythic-attendance tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--muted) 44%, var(--card));
+}
+.mythic-attendance tbody tr:hover {
+    background: var(--accent);
+}
+.mythic-attendance td {
+    border-color: var(--border);
+    color: var(--foreground);
+}
+.mythic-attendance input:not([type='checkbox']):not([type='file']):not([type='color']),
+.mythic-attendance select,
+.mythic-attendance textarea {
+    border: 1px solid var(--border);
+    border-radius: 0.45rem;
+    background: var(--background);
+    color: var(--foreground);
+}
+.mythic-attendance input:disabled,
+.mythic-attendance select:disabled,
+.mythic-attendance textarea:disabled {
+    background: var(--muted);
+    color: var(--muted-foreground);
+    opacity: 1;
+}
+.mythic-attendance button {
+    border-radius: 0.45rem;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+.mythic-attendance button.bg-primary {
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+.mythic-attendance button:not(.bg-primary):not(.text-destructive) {
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+}
+.mythic-attendance button.text-destructive {
+    background: transparent;
+    color: var(--destructive);
+}
+.dashboard-legacy {
+    color: var(--foreground);
+}
+.dashboard-legacy > section > label > small,
+.dashboard-legacy header small,
+.dashboard-legacy article > small {
+    color: var(--muted-foreground);
+    font-size: 9px;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+}
+.dashboard-legacy .dash-period strong {
+    display: block;
+    color: #ff7a00;
+    font-size: 18px;
+}
+.dashboard-legacy select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--background);
+    color: var(--foreground);
+    padding: 6px 8px;
+}
+.dashboard-legacy .dash-title {
+    border-left: 4px solid #ff7a00;
+    padding-left: 8px;
+    color: #ff7a00;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+.dashboard-legacy table {
+    font-size: 11px;
+}
+.dashboard-legacy thead th {
+    background: #123d8f;
+    color: white;
+    font-size: 10px;
+}
+.dashboard-legacy .dash-bar {
+    position: relative;
+    display: block;
+    min-width: 86px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--muted) 80%, transparent);
+    padding: 1px 3px;
+}
+.dashboard-legacy .dash-bar i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    opacity: .24;
+}
+.dashboard-legacy .dash-bar b {
+    position: relative;
+}
+.dashboard-legacy .dash-chart svg {
+    height: 180px;
+}
+.dashboard-legacy .dash-chart {
+    min-width: 0;
+}
+
+@layer base {
+    button,
+    input,
+    select,
+    textarea {
+        font: inherit;
+    }
+
+    button {
+        @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+        transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+    }
+
+    button:not(:disabled):active {
+        transform: translateY(1px);
+    }
+
+    button:disabled {
+        cursor: not-allowed;
+    }
+
+    table {
+        @apply w-full border-collapse text-left text-sm;
+        color: var(--foreground);
+        font-variant-numeric: tabular-nums;
+    }
+
+    thead th {
+        @apply text-left text-xs font-semibold;
+        padding: 10px 12px;
+        background: var(--table-header, var(--muted));
+        border-bottom: 1px solid var(--border);
+        color: var(--muted-foreground);
+        letter-spacing: 0.035em;
+        line-height: 1.35;
+        vertical-align: middle;
+    }
+
+    tbody th[scope="row"] {
+        background: var(--card);
+    }
+
+    tbody tr {
+        transition: background-color 140ms ease;
+    }
+
+    tbody tr:nth-child(even) {
+        background: color-mix(in srgb, var(--muted) 28%, var(--card));
+    }
+
+    tbody tr:hover {
+        background: color-mix(in srgb, var(--accent) 72%, var(--card));
+    }
+
+    td {
+        @apply align-middle;
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--border);
+        line-height: 1.45;
+    }
+
+    tbody tr:last-child td,
+    tbody tr:last-child th {
+        border-bottom: 0;
+    }
+
+    input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='file']),
+    select,
+    textarea {
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='file']):focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+        outline: 2px solid color-mix(in srgb, var(--ring) 40%, transparent);
+        outline-offset: 1px;
+        border-color: var(--ring);
+    }
+}
+
+/* Keep table presentation consistent across screens with legacy scoped styles. */
+table :is(th, td) {
+    padding: 9px 12px;
+    border-color: var(--border);
+    line-height: 1.45;
+}
+
+table {
+    background: transparent;
+    color: var(--foreground);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    table-layout: auto;
+    border-collapse: collapse;
+}
+
+thead th {
+    height: 42px;
+    padding: 10px 12px;
+    background: var(--table-header, var(--muted));
+    border-bottom: 1px solid var(--border);
+    color: var(--muted-foreground);
+    font-size: 12px;
+    letter-spacing: 0.035em;
+    line-height: 1.35;
+    vertical-align: middle;
+}
+
+tbody td,
+tbody th {
+    height: 44px;
+    padding: 10px 12px;
+    border-top: 0;
+    border-right: 0;
+    border-left: 0;
+    vertical-align: middle;
+}
+
+thead th:first-child {
+    border-top-left-radius: 0.625rem;
+}
+
+thead th:last-child {
+    border-top-right-radius: 0.625rem;
+}
+
+.mythic-attendance thead th,
+.dashboard-legacy thead th {
+    background: var(--table-header, var(--muted));
+    border-color: var(--border);
+    color: var(--muted-foreground);
+    font-size: 12px;
+}
+
+.mythic-attendance tbody tr:nth-child(even),
+.dashboard-legacy tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--muted) 28%, var(--card));
+}
+
+tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--muted) 28%, var(--card));
+}
+
+tbody th[scope="row"] {
+    background: transparent;
+}
+
+tbody td,
+tbody th {
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr:last-child td,
+tbody tr:last-child th {
+    border-bottom: 0;
+}
+
+.mythic-attendance tbody tr:hover,
+.dashboard-legacy tbody tr:hover {
+    background: color-mix(in srgb, var(--accent) 72%, var(--card));
+}
+
+.dashboard-legacy table {
+    font-size: 14px;
+}

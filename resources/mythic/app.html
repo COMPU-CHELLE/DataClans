@@ -1,0 +1,2934 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
+        <title>Mythic Shadows · Control de rendimiento</title>
+        <style>
+            :root {
+                --bg: #f5f3fb;
+                --cd: #fff;
+                --tx: #1b1730;
+                --mu: #6a6485;
+                --ac: #6d28d9;
+                --ac2: #ede7fb;
+                --bd: #d9d3ec;
+                --dg: #b91c1c;
+                box-sizing: border-box;
+                padding-top: env(safe-area-inset-top, 0px);
+                padding-bottom: env(safe-area-inset-bottom, 0px);
+            }
+            @media (prefers-color-scheme: dark) {
+                :root:not([data-theme='light']) {
+                    --bg: #0a1020;
+                    --cd: #0f1b33;
+                    --tx: #e6ecff;
+                    --mu: #9aa9c9;
+                    --ac: #a78bfa;
+                    --ac2: #172544;
+                    --bd: #27407a;
+                    --dg: #f87171;
+                    color-scheme: dark;
+                }
+            }
+            :root[data-theme='dark'] {
+                --bg: #0a1020;
+                --cd: #0f1b33;
+                --tx: #e6ecff;
+                --mu: #9aa9c9;
+                --ac: #a78bfa;
+                --ac2: #172544;
+                --bd: #27407a;
+                --dg: #f87171;
+                color-scheme: dark;
+            }
+            html {
+                scroll-padding-top: env(safe-area-inset-top, 0px);
+            }
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--tx);
+                font:
+                    14px/1.4 system-ui,
+                    -apple-system,
+                    Segoe UI,
+                    Roboto,
+                    sans-serif;
+            }
+            body::before {
+                content: '';
+                position: fixed;
+                inset: 0 0 auto;
+                height: env(safe-area-inset-top, 0px);
+                background: var(--cd);
+                z-index: 10;
+            }
+            nav {
+                position: sticky;
+                top: env(safe-area-inset-top, 0px);
+                z-index: 9;
+                background: var(--cd);
+                border-bottom: 1px solid var(--bd);
+                display: flex;
+                gap: 4px;
+                overflow-x: auto;
+                padding: 8px 10px;
+                align-items: center;
+            }
+            nav b {
+                color: var(--ac);
+                margin-right: 8px;
+                white-space: nowrap;
+            }
+            nav button {
+                white-space: nowrap;
+            }
+            main {
+                width: 100%;
+                max-width: none;
+                margin: 0;
+                padding: 12px;
+            }
+            h2 {
+                margin: 6px 0 10px;
+                font-size: 20px;
+            }
+            h3 {
+                margin: 14px 0 6px;
+                font-size: 15px;
+                color: var(--ac);
+            }
+            button,
+            select,
+            input {
+                font: inherit;
+                color: var(--tx);
+                background: var(--cd);
+                border: 1px solid var(--bd);
+                border-radius: 6px;
+                padding: 5px 9px;
+            }
+            button {
+                cursor: pointer;
+            }
+            button.on,
+            button.b {
+                background: var(--ac);
+                border-color: var(--ac);
+                color: #fff;
+            }
+            button.dg {
+                color: var(--dg);
+            }
+            button.b.dg {
+                background: var(--dg);
+                color: #fff;
+                border-color: var(--dg);
+            }
+            .bar {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                align-items: center;
+                margin: 8px 0;
+            }
+            .g {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 10px;
+                margin: 10px 0;
+            }
+            .kp {
+                background: var(--cd);
+                border: 1px solid var(--bd);
+                border-radius: 10px;
+                padding: 10px;
+            }
+            .kp small {
+                display: block;
+                color: var(--mu);
+                font-size: 11px;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+            }
+            .kp b {
+                font-size: 22px;
+            }
+            .kp i {
+                display: block;
+                color: var(--mu);
+                font-style: normal;
+                font-size: 12px;
+            }
+            .w {
+                overflow-x: auto;
+                background: var(--cd);
+                border: 1px solid var(--bd);
+                border-radius: 10px;
+            }
+            table {
+                border-collapse: collapse;
+                width: 100%;
+            }
+            th,
+            td {
+                padding: 5px 8px;
+                border-bottom: 1px solid var(--bd);
+                text-align: left;
+                white-space: nowrap;
+            }
+            th {
+                background: var(--table-header, var(--ac2));
+                font-size: 12px;
+            }
+            td.c,
+            th.c {
+                text-align: center;
+            }
+            tr.ck {
+                cursor: pointer;
+            }
+            tr.ck:hover {
+                background: var(--ac2);
+            }
+            input.n {
+                width: 54px;
+                text-align: center;
+                padding: 3px;
+            }
+            .blk {
+                margin: 14px 0;
+            }
+            .blk h3 {
+                margin: 0 0 6px;
+            }
+            .sm {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                margin: 6px 0;
+                font-size: 12px;
+            }
+            .sm span {
+                background: var(--ac2);
+                border-radius: 6px;
+                padding: 3px 8px;
+            }
+            .cam {
+                cursor: pointer;
+                font-size: 14px;
+            }
+            .mu {
+                color: var(--mu);
+            }
+            .tg {
+                font-size: 10px;
+                background: var(--ac);
+                color: #fff;
+                border-radius: 4px;
+                padding: 1px 4px;
+                margin-left: 4px;
+            }
+            #ts {
+                position: fixed;
+                bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--ac);
+                color: #fff;
+                padding: 8px 14px;
+                border-radius: 8px;
+                z-index: 20;
+            }
+            .un {
+                background: var(--ac2);
+                border: 1px dashed var(--ac);
+                border-radius: 10px;
+                padding: 10px;
+                margin: 10px 0;
+            }
+
+            .xl {
+                --hd: #0b3a8a;
+                --or: #ff7a00;
+                --bl: #2f9bff;
+                --yl: #ffc000;
+                background: #0a1020;
+                color: #e6ecff;
+                border-radius: 12px;
+                padding: 14px;
+            }
+            .xl select {
+                background: #0f1b33;
+                color: #e6ecff;
+                border-color: #27407a;
+                width: 100%;
+            }
+            .xh {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .xt {
+                font-size: 26px;
+                font-weight: 800;
+                letter-spacing: 0.05em;
+            }
+            .xl small {
+                color: #7f93c4;
+                font-size: 10px;
+                letter-spacing: 0.08em;
+                display: block;
+            }
+            .xf {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 8px;
+                margin: 12px 0;
+            }
+            .xk {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+                gap: 8px;
+                text-align: center;
+                margin: 10px 0;
+            }
+            .xk b {
+                display: block;
+                font-size: 26px;
+            }
+            .xc {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 8px;
+                text-align: center;
+            }
+            .xc div {
+                background: #0f1b33;
+                border: 1px solid #27407a;
+                border-radius: 8px;
+                padding: 8px;
+            }
+            .xc b {
+                display: block;
+                font-size: 19px;
+                color: var(--or);
+            }
+            .xl h4 {
+                margin: 16px 0 6px;
+                color: var(--or);
+            }
+            .xl .w {
+                background: #0c1528;
+                border-color: #27407a;
+            }
+            .xl th {
+                background: var(--hd);
+                color: #fff;
+            }
+            .xl td {
+                border-color: #1b2b52;
+            }
+            .bb {
+                position: relative;
+                min-width: 110px;
+                height: 17px;
+                background: #14213f;
+            }
+            .bb i {
+                position: absolute;
+                inset: 0 auto 0 0;
+            }
+            .bb b {
+                position: relative;
+                padding-left: 4px;
+                font-size: 12px;
+            }
+            .cg {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+                gap: 10px;
+            }
+            .ch {
+                background: #0c1528;
+                border: 1px solid #27407a;
+                border-radius: 10px;
+                padding: 8px;
+            }
+            .ch svg {
+                width: 100%;
+            }
+            .lg {
+                display: flex;
+                gap: 10px;
+                justify-content: center;
+                font-size: 11px;
+            }
+            .ssw {
+                position: relative;
+                display: inline-block;
+                min-width: 170px;
+            }
+            td .ssw {
+                display: block;
+            }
+            .ssi {
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .ssl {
+                position: fixed;
+                z-index: 50;
+                max-height: 250px;
+                overflow: auto;
+                background: var(--cd);
+                color: var(--tx);
+                border: 1px solid var(--bd);
+                border-radius: 6px;
+                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            }
+            .sso,
+            .ssg {
+                padding: 5px 10px;
+                font-size: 13px;
+            }
+            .sso {
+                cursor: pointer;
+            }
+            .sso:hover,
+            .sso.on {
+                background: var(--ac2);
+            }
+            .ssg {
+                color: var(--mu);
+                font-size: 11px;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+            }
+            .xl .ssw {
+                display: block;
+            }
+            .xl .ssi {
+                background: #0f1b33;
+                color: #e6ecff;
+                border-color: #27407a;
+            }
+            .xl .ssl {
+                background: #0f1b33;
+                color: #e6ecff;
+                border-color: #27407a;
+            }
+            .xl .sso:hover,
+            .xl .sso.on {
+                background: #16305f;
+            }
+        </style>
+    </head>
+    <body>
+        <nav id="nv"></nav>
+        <main id="app"></main>
+        <div id="ts" hidden></div>
+        <script>
+            const $ = (s) => document.querySelector(s),
+                esc = (s) =>
+                    String(s ?? '').replace(
+                        /[&<>"]/g,
+                        (c) =>
+                            ({
+                                '&': '&amp;',
+                                '<': '&lt;',
+                                '>': '&gt;',
+                                '"': '&quot;',
+                            })[c],
+                    );
+            const MES = [
+                    'Enero',
+                    'Febrero',
+                    'Marzo',
+                    'Abril',
+                    'Mayo',
+                    'Junio',
+                    'Julio',
+                    'Agosto',
+                    'Septiembre',
+                    'Octubre',
+                    'Noviembre',
+                    'Diciembre',
+                ],
+                HOR = ['7:00 p. m.', '8:00 p. m.', '9:00 p. m.', '10:00 p. m.'],
+                DIA = [
+                    'Domingo',
+                    'Lunes',
+                    'Martes',
+                    'Miércoles',
+                    'Jueves',
+                    'Viernes',
+                    'Sábado',
+                ];
+            const SAL = [];
+            for (let h = 0; h < 4; h++)
+                for (let s = 1; s < 3; s++)
+                    SAL.push({ k: h + 7 + 'S' + s, h, s });
+            let SEED = {};
+            let IMP = [];
+            let S,
+                H = { P: [], R: [] },
+                db = null,
+                T,
+                tt,
+                ED = null,
+                DL = null,
+                CM = 0,
+                UN = [],
+                HD = 0,
+                FL = {};
+            const uid = (p) =>
+                p +
+                Date.now().toString(36) +
+                Math.random().toString(36).slice(2, 5);
+            const num = (v) => (v === '' || v == null || isNaN(+v) ? null : +v);
+            function fresh() {
+                const R = [],
+                    J = [];
+                let n = 0;
+                Object.keys(SEED).forEach((nm, i) => {
+                    R.push({ id: 'r' + (i + 1), n: nm });
+                    SEED[nm]
+                        .split(',')
+                        .filter(Boolean)
+                        .forEach((p) =>
+                            J.push({
+                                id: 'j' + ++n,
+                                n: p,
+                                g: '',
+                                r: 'r' + (i + 1),
+                                e: 1,
+                            }),
+                        );
+                });
+                return {
+                    cfg: {
+                        y: 2026,
+                        m: 11,
+                        vk: 1,
+                        pos: [10, 7, 4, 2].concat(Array(21).fill(1)),
+                    },
+                    R,
+                    J,
+                    C: {},
+                    v: 'dash',
+                    ro: 'r1',
+                };
+            }
+            const iso = (t) =>
+                t.getFullYear() +
+                '-' +
+                String(t.getMonth() + 1).padStart(2, '0') +
+                '-' +
+                String(t.getDate()).padStart(2, '0');
+            const dd = (y, m) => {
+                const a = [];
+                for (let d = 1; d <= new Date(y, m, 0).getDate(); d++) {
+                    const t = new Date(y, m - 1, d),
+                        w = t.getDay();
+                    if (w >= 1 && w <= 4) a.push(iso(t));
+                }
+                return a;
+            };
+            const wk = (s) => {
+                const d = new Date(s + 'T00:00:00'),
+                    t = new Date(
+                        Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()),
+                    ),
+                    n = t.getUTCDay() || 7;
+                t.setUTCDate(t.getUTCDate() + 4 - n);
+                return Math.ceil(
+                    ((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7,
+                );
+            };
+            const toast = (m) => {
+                const t = $('#ts');
+                t.textContent = m;
+                t.hidden = 0;
+                clearTimeout(tt);
+                tt = setTimeout(() => (t.hidden = 1), 3800);
+            };
+            /* ===== Conexión con Laravel (base de datos, sesión y lectura de capturas) ===== */
+            let VER = 0,
+                LOCK = false,
+                SAVING = false,
+                PEND = false;
+            const xsrf = () => {
+                const m = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/);
+                return m ? decodeURIComponent(m[1]) : '';
+            };
+            async function api(method, url, body) {
+                const form = body instanceof FormData;
+                const res = await fetch(url, {
+                    method,
+                    credentials: 'same-origin',
+                    headers: {
+                        Accept: 'application/json',
+                        'X-XSRF-TOKEN': xsrf(),
+                        ...(body && !form
+                            ? { 'Content-Type': 'application/json' }
+                            : {}),
+                    },
+                    body: body
+                        ? form
+                            ? body
+                            : JSON.stringify(body)
+                        : undefined,
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    const e = new Error(
+                        res.status === 401 || res.status === 419
+                            ? 'Tu sesión expiró. Recarga la página e inicia sesión de nuevo.'
+                            : data.message || 'Error ' + res.status,
+                    );
+                    e.status = res.status;
+                    throw e;
+                }
+                return data;
+            }
+            async function flush() {
+                if (SAVING) {
+                    PEND = true;
+                    return;
+                }
+                SAVING = true;
+                try {
+                    const r = await api('PUT', '/mythic/api/state', {
+                        version: VER,
+                        state: {
+                            cfg: S.cfg,
+                            R: S.R,
+                            J: S.J,
+                            C: S.C,
+                            imp: S.imp,
+                        },
+                    });
+                    VER = r.version;
+                    if (HD) {
+                        const h = await api('PUT', '/mythic/api/history', {
+                            version: VER,
+                            history: H,
+                        });
+                        VER = h.version;
+                        HD = 0;
+                    }
+                } catch (e) {
+                    if (e.status === 409) LOCK = true;
+                    toast(
+                        e.status === 409
+                            ? e.message
+                            : 'No se pudo guardar: ' + e.message,
+                    );
+                } finally {
+                    SAVING = false;
+                    if (PEND && !LOCK) {
+                        PEND = false;
+                        flush();
+                    }
+                }
+            }
+            function sv(h) {
+                if (h) HD = 1;
+                try {
+                    localStorage.setItem('ms_ro', S.ro || '');
+                } catch (e) {}
+                if (LOCK) return;
+                clearTimeout(T);
+                T = setTimeout(flush, 700);
+            }
+            /* ===== cálculo (réplica de MOTOR_MES) ===== */
+            const cd = (r, f) =>
+                    ((S.C[r] = S.C[r] || {})[f] = S.C[r][f] || {
+                        a: [],
+                        s: {},
+                    }),
+                cs = (d, k) => (d.s[k] = d.s[k] || {});
+            function calc(r, f) {
+                const d = (S.C[r] || {})[f] || { a: [], s: {} },
+                    ids = S.J.filter((j) => j.r == r && j.e)
+                        .map((j) => j.id)
+                        .concat(d.a || []);
+                const o = {
+                    ids,
+                    sal: {},
+                    P: {},
+                    t: { part: 0, k: 0, pk: 0, pp: 0, pts: 0, t: [0, 0, 0, 0] },
+                    h: [0, 1, 2, 3].map(() => ({ k: 0, pk: 0, pp: 0, tot: 0 })),
+                };
+                ids.forEach((i) => (o.P[i] = { k: 0, pa: 0, t: 0, pts: 0 }));
+                SAL.forEach(({ k, h }) => {
+                    const c = d.s[k] || {},
+                        kv = c.k || {},
+                        p = num(c.p),
+                        vk = num(S.cfg.vk) ?? 1,
+                        ks = ids.reduce((a, i) => a + (num(kv[i]) || 0), 0),
+                        pl = p != null || ids.some((i) => num(kv[i]) != null),
+                        pp = p >= 1 ? (S.cfg.pos[p - 1] ?? 1) : 0,
+                        pk = ks * vk;
+                    o.sal[k] = { pl, ks, pk, pp, tot: pk + pp };
+                    const H4 = o.h[h];
+                    H4.k += ks;
+                    H4.pk += pk;
+                    H4.pp += pp;
+                    H4.tot += pk + pp;
+                    if (pl) {
+                        const t = o.t;
+                        t.part++;
+                        t.k += ks;
+                        t.pk += pk;
+                        t.pp += pp;
+                        t.pts += pk + pp;
+                        if (p >= 1) t.t[p >= 4 ? 3 : p - 1]++;
+                    }
+                    ids.forEach((i) => {
+                        const q = num(kv[i]);
+                        if (q != null) {
+                            const P = o.P[i];
+                            P.k += q;
+                            P.pa++;
+                            P.pts += pp + q * vk;
+                            if (p === 1) P.t++;
+                        }
+                    });
+                });
+                return o;
+            }
+            function live() {
+                const P = [],
+                    R = [];
+                Object.keys(S.C).forEach((r) => {
+                    const ro = S.R.find((x) => x.id == r);
+                    if (!ro) return;
+                    Object.keys(S.C[r])
+                        .sort()
+                        .forEach((f) => {
+                            const c = calc(r, f);
+                            if (!c.t.part) return;
+                            const [y, m] = f.split('-').map(Number),
+                                b = { y, m, w: wk(f), f, r: ro.n };
+                            R.push({
+                                ...b,
+                                part: c.t.part,
+                                k: c.t.k,
+                                pk: c.t.pk,
+                                pp: c.t.pp,
+                                pts: c.t.pts,
+                                t: c.t.t,
+                                h: c.h.map((x) => x.tot),
+                            });
+                            c.ids.forEach((i) => {
+                                const q = c.P[i];
+                                if (!q.pa) return;
+                                const j = S.J.find((x) => x.id == i) || {},
+                                    ow = S.R.find((x) => x.id == j.r);
+                                P.push({
+                                    ...b,
+                                    j: j.n,
+                                    g: j.g,
+                                    o: ow ? ow.n : '',
+                                    k: q.k,
+                                    pa: q.pa,
+                                    t: q.t,
+                                    pts: q.pts,
+                                    ap: j.r != r ? 1 : 0,
+                                });
+                            });
+                        });
+                });
+                return { P, R };
+            }
+            const A = () => {
+                const L = live();
+                return { P: H.P.concat(L.P), R: H.R.concat(L.R) };
+            };
+            const ok = (x, F) =>
+                (!F.y || x.y == F.y) &&
+                (!F.m || x.m == F.m) &&
+                (!F.s || x.w == F.s) &&
+                (!F.r || x.r == F.r);
+            function aggR(rows) {
+                const m = {};
+                rows.forEach((x) => {
+                    const a =
+                        m[x.r] ||
+                        (m[x.r] = {
+                            r: x.r,
+                            part: 0,
+                            k: 0,
+                            pts: 0,
+                            t: [0, 0, 0, 0],
+                        });
+                    a.part += x.part;
+                    a.k += x.k;
+                    a.pts += x.pts;
+                    x.t.forEach((v, i) => (a.t[i] += v));
+                });
+                return Object.values(m).sort(
+                    (a, b) => b.pts - a.pts || b.t[0] - a.t[0] || b.k - a.k,
+                );
+            }
+            function aggP(rows) {
+                const m = {};
+                rows.forEach((x) => {
+                    const a =
+                        m[x.j] ||
+                        (m[x.j] = {
+                            j: x.j,
+                            r: x.o,
+                            k: 0,
+                            pa: 0,
+                            t: 0,
+                            pts: 0,
+                            ap: 0,
+                        });
+                    a.k += x.k;
+                    a.pa += x.pa;
+                    a.t += x.t;
+                    a.pts += x.pts;
+                    if (x.ap) a.ap += x.pa;
+                });
+                return Object.values(m).sort((a, b) => b.k - a.k);
+            }
+            const nf = (x) => Math.round(x * 10) / 10,
+                tb = (h, r) =>
+                    `<div class=w><table><tr>${h.map((x) => `<th>${x}`).join('')}</tr>${r.join('') || `<tr><td colspan=${h.length} class=mu>Sin datos`}</table></div>`;
+            const opt = (l, v, all, fn) =>
+                `<option value="">${all}` +
+                l
+                    .map(
+                        (x) =>
+                            `<option value="${esc(x)}"${x == v ? ' selected' : ''}>${esc(fn ? fn(x) : x)}`,
+                    )
+                    .join('');
+            const fl = (g, k, v) => {
+                FL[g][k] = v;
+                if (k == 'y' || k == 'm') FL[g].s = '';
+                render();
+            };
+            /* ===== vistas ===== */
+            const V = {};
+            const bar = (a, b, c) =>
+                `<div class=bb><i style="width:${b ? Math.round((a / b) * 100) : 0}%;background:${c}"></i><b>${a}</b></div>`;
+            const grid = (mx, h) =>
+                [0, 1, 2, 3, 4]
+                    .map((i) => {
+                        const y = 10 + h - (h * i) / 4;
+                        return `<line x1=30 x2=375 y1=${y} y2=${y} stroke="#26365e"/><text x=26 y=${y + 3} font-size=8 text-anchor=end fill="#9fb0d8">${nf((mx * i) / 4)}</text>`;
+                    })
+                    .join('');
+            const ceil10 = (m) => {
+                const st = Math.pow(10, Math.floor(Math.log10(Math.max(m, 1))));
+                return Math.ceil(Math.max(m, 1) / st) * st;
+            };
+            function chB(t, L, Vv, c) {
+                const h = 150,
+                    mx = ceil10(Math.max(0, ...Vv)),
+                    bw = 345 / Math.max(L.length, 1);
+                let g = grid(mx, h);
+                L.forEach((l, i) => {
+                    const bh = (h * Vv[i]) / mx,
+                        x = 32 + i * bw;
+                    g += `<rect x=${x + bw * 0.15} y=${10 + h - bh} width=${bw * 0.7} height=${bh} fill="${c}"/><text x=${x + bw / 2} y=${h + 22} font-size=7 text-anchor=middle fill="#c9d6f5">${esc(l)}</text>`;
+                });
+                return `<div class=ch><b>${t}</b><svg viewBox="0 0 380 180">${g}</svg></div>`;
+            }
+            function chL(t, L, Z) {
+                const h = 150,
+                    mx = ceil10(Math.max(0, ...Z.flatMap((z) => z.v))),
+                    dx = 345 / Math.max(L.length - 1, 1);
+                let g = grid(mx, h);
+                L.forEach(
+                    (l, i) =>
+                        (g += `<text x=${32 + i * dx} y=${h + 22} font-size=8 text-anchor=middle fill="#c9d6f5">${l}</text>`),
+                );
+                Z.forEach(
+                    (z) =>
+                        (g += `<polyline fill=none stroke="${z.c}" stroke-width=2 points="${z.v.map((v, i) => 32 + i * dx + ',' + (10 + h - (h * v) / mx)).join(' ')}"/>`),
+                );
+                return `<div class=ch><b>${t}</b><svg viewBox="0 0 380 180">${g}</svg><div class=lg>${Z.map((z) => `<span style="color:${z.c}">● ${z.n}</span>`).join('')}</div></div>`;
+            }
+            V.dash = () => {
+                const F = FL.d,
+                    a = A(),
+                    per = (x) =>
+                        (!F.y || x.y == F.y) &&
+                        (!F.m || x.m == F.m) &&
+                        (!F.s || x.w == F.s),
+                    Rp = a.R.filter(per),
+                    Pp = a.P.filter(per),
+                    Rf = Rp.filter((x) => !F.r || x.r == F.r),
+                    Pf = Pp.filter((x) => !F.r || x.o == F.r);
+                const names = S.R.map((x) => x.n).concat(
+                        [...new Set(a.R.map((x) => x.r))].filter(
+                            (n) => !S.R.some((x) => x.n == n),
+                        ),
+                    ),
+                    ag = aggR(Rp),
+                    rr = names
+                        .map(
+                            (n) =>
+                                ag.find((x) => x.r == n) || {
+                                    r: n,
+                                    part: 0,
+                                    k: 0,
+                                    pts: 0,
+                                    t: [0, 0, 0, 0],
+                                },
+                        )
+                        .sort(
+                            (x, y) =>
+                                y.pts - x.pts || y.t[0] - x.t[0] || y.k - x.k,
+                        ),
+                    T = Rf.reduce(
+                        (s, x) => (
+                            (s.p += x.part),
+                            (s.k += x.k),
+                            (s.pts += x.pts),
+                            (s.t += x.t[0]),
+                            s
+                        ),
+                        { p: 0, k: 0, pts: 0, t: 0 },
+                    ),
+                    all = aggP(Pp),
+                    pp = aggP(Pf),
+                    totK = all.reduce((s, x) => s + x.k, 0),
+                    mx = (l, f) => l.slice().sort((x, y) => f(y) - f(x))[0],
+                    bt = mx(rr, (x) => x.t[0]),
+                    bk = mx(rr, (x) => x.k),
+                    bp = rr[0],
+                    pk = pp[0],
+                    co = mx(pp, (x) => x.ap),
+                    maxK = Math.max(1, ...rr.map((x) => x.k)),
+                    maxP = Math.max(1, ...rr.map((x) => x.pts)),
+                    maxJ = Math.max(1, ...pp.map((x) => x.k)),
+                    ys = [
+                        ...new Set(a.R.map((x) => x.y).concat(S.cfg.y)),
+                    ].sort(),
+                    ms = [...new Set(a.R.map((x) => x.m).concat(S.cfg.m))].sort(
+                        (x, y) => x - y,
+                    ),
+                    ws = [
+                        ...new Set(
+                            a.R.filter(
+                                (x) =>
+                                    (!F.y || x.y == F.y) &&
+                                    (!F.m || x.m == F.m),
+                            ).map((x) => x.w),
+                        ),
+                    ].sort((x, y) => x - y),
+                    ns = [...new Set(a.P.map((x) => x.j))].sort(),
+                    sel = (k, l, t) =>
+                        `<div><small>${t}</small><select onchange="fl('d','${k}',this.value)">${l}</select></div>`,
+                    kp = (l, v, c) =>
+                        `<div><small>${l}</small><b style="color:${c || 'inherit'}">${v}</b></div>`,
+                    cd2 = (l, v, s) =>
+                        `<div><small>${l}</small><b>${v}</b><small>${s}</small></div>`;
+                const lw = a.R.reduce(
+                        (m, x) => Math.max(m, x.y * 100 + x.w),
+                        0,
+                    ),
+                    sw = F.s ? (+F.y || S.cfg.y) * 100 + +F.s : lw,
+                    fy = +F.y || S.cfg.y,
+                    fm = +F.m || S.cfg.m,
+                    fs = (fn) =>
+                        (F.j
+                            ? a.P.filter((x) => x.j == F.j)
+                            : a.R.filter((x) => !F.r || x.r == F.r)
+                        )
+                            .filter(fn)
+                            .reduce(
+                                (s, x) => (
+                                    (s.p += x.pa ?? x.part),
+                                    (s.k += x.k),
+                                    (s.t += Array.isArray(x.t) ? x.t[0] : x.t),
+                                    (s.pts += x.pts),
+                                    s
+                                ),
+                                { p: 0, k: 0, t: 0, pts: 0 },
+                            ),
+                    fr = (l, o) =>
+                        `<tr><td>${l}<td>${o.p}<td>${o.k}<td>${o.t}<td>${o.pts}<td>${o.p ? (o.k / o.p).toFixed(2) : '–'}`;
+                let wy = Math.floor(lw / 100) || S.cfg.y,
+                    ww = lw % 100 || 1;
+                const wl = [];
+                for (let i = 0; i < 12; i++) {
+                    wl.unshift([wy, ww]);
+                    ww--;
+                    if (ww < 1) {
+                        wy--;
+                        ww = 52;
+                    }
+                }
+                const ev = wl.map(([y, w]) =>
+                    a.R.filter((x) => x.y == y && x.w == w).reduce(
+                        (s, x) => (
+                            (s.k += x.k),
+                            (s.p += x.pts),
+                            (s.t += x.t[0]),
+                            s
+                        ),
+                        { k: 0, p: 0, t: 0 },
+                    ),
+                );
+                const cK = rr.slice().sort((x, y) => y.k - x.k),
+                    cT = rr.slice().sort((x, y) => y.t[0] - x.t[0]);
+                return `<div class=xl><div class=xh><div><div class=xt>MYTHIC SHADOWS</div><small>CONTROL DE RENDIMIENTO · COD MOBILE · ESPORTS</small></div><div style="text-align:right"><small>PERÍODO DE CAPTURA</small><b style="color:var(--or);font-size:18px">Año ${S.cfg.y} ${MES[S.cfg.m - 1]}</b></div></div>
+<div class=xf>${sel('y', opt(ys, F.y, 'Todos'), 'AÑO')}${sel(
+                    'm',
+                    opt(ms, F.m, 'Todos', (x) => MES[x - 1]),
+                    'MES',
+                )}${sel('s', opt(ws, F.s, 'Todos'), 'SEMANA')}${sel('r', opt(names, F.r, 'Todos'), 'SQUAD')}${sel('j', opt(ns, F.j, 'Todos'), 'JUGADOR')}</div>
+<div class=xk>${kp('SQUADS', names.length)}${kp('JUGADORES ACTIVOS', S.J.filter((j) => j.e).length)}${kp('PARTIDAS (POR SQUAD)', T.p)}${kp('KILLS', T.k.toLocaleString('es'), 'var(--or)')}${kp('TOPS', T.t, 'var(--yl)')}${kp('PUNTOS', T.pts.toLocaleString('es'), 'var(--bl)')}</div>
+<div class=xc>${cd2('SQUAD CON MÁS TOPS', bt && bt.t[0] ? esc(bt.r) : '—', bt ? bt.t[0] + ' TOPS' : '')}${cd2('SQUAD CON MÁS KILLS', bk && bk.k ? esc(bk.r) : '—', bk ? bk.k + ' kills' : '')}${cd2('SQUAD CON MÁS PUNTOS', bp && bp.pts ? esc(bp.r) : '—', bp ? bp.pts + ' puntos' : '')}${cd2('JUGADOR CON MÁS KILLS', pk ? esc(pk.j) : '—', pk ? pk.k + ' kills · ' + esc(pk.r) : '')}${cd2('JUGADOR MÁS COOPERATIVO', co && co.ap ? esc(co.j) : '—', co && co.ap ? co.ap + ' partidas como apoyo' : '')}</div>
+<h4>▌ RANKING GENERAL DE SQUADS (orden: puntos ▸ TOPS ▸ kills)</h4>${tb(
+                    [
+                        '#',
+                        'Squad',
+                        'Partidas',
+                        'Kills',
+                        'TOPS',
+                        'Puntos',
+                        'Prom. kills',
+                        'Prom. ptos',
+                        '1.º',
+                        '2.º',
+                        '3.º',
+                        '4.º+',
+                    ],
+                    rr.map(
+                        (x, i) =>
+                            `<tr><td style="color:var(--or)">${i + 1}<td><b>${esc(x.r)}</b><td>${x.part}<td>${bar(x.k, maxK, '#ff7a00')}<td>${x.t[0]}<td>${bar(x.pts, maxP, '#2f9bff')}<td>${x.part ? (x.k / x.part).toFixed(2) : 0}<td>${x.part ? (x.pts / x.part).toFixed(2) : 0}<td>${x.t.join('<td>')}`,
+                    ),
+                )}
+<h4>▌ RANKING GENERAL DE JUGADORES (TOP 15 por kills; respeta el filtro de squad)</h4>${tb(
+                    [
+                        '#',
+                        'Jugador',
+                        'Squad',
+                        'Partidas',
+                        'Kills',
+                        'Prom. kills',
+                        'TOPS*',
+                        'Puntos*',
+                        'Rank gral.',
+                        'Rank squad',
+                        '% kills',
+                    ],
+                    pp
+                        .slice(0, 15)
+                        .map(
+                            (x, i) =>
+                                `<tr><td style="color:var(--or)">${i + 1}<td><b>${esc(x.j)}</b><td>${esc(x.r)}<td>${x.pa}<td>${bar(x.k, maxJ, '#ff7a00')}<td>${x.pa ? (x.k / x.pa).toFixed(2) : 0}<td>${x.t}<td>${x.pts}<td>${all.findIndex((z) => z.j == x.j) + 1}<td>${all.filter((z) => z.r == x.r).findIndex((z) => z.j == x.j) + 1}<td>${totK ? ((x.k / totK) * 100).toFixed(1) : 0}%`,
+                        ),
+                )}
+<h4>▌ FICHA DE RENDIMIENTO — SQUAD: ${esc(F.r || 'COMUNIDAD')} · JUGADOR: ${esc(F.j || '(elige uno arriba)')}</h4>${tb(
+                    [
+                        'Período',
+                        'Partidas',
+                        'Kills',
+                        'TOPS',
+                        'Puntos',
+                        'Prom. kills',
+                    ],
+                    [
+                        fr(
+                            'Sem. ' + (sw % 100) + '/' + Math.floor(sw / 100),
+                            fs((x) => x.y * 100 + x.w == sw),
+                        ),
+                        fr(
+                            'Mes: ' + MES[fm - 1],
+                            fs((x) => x.y == fy && x.m == fm),
+                        ),
+                        fr(
+                            'Histórico',
+                            fs(() => true),
+                        ),
+                    ],
+                )}
+<h4>▌ GRÁFICOS</h4><div class=cg>${chB(
+                    'Kills por squad',
+                    cK.map((x) => x.r),
+                    cK.map((x) => x.k),
+                    '#ff7a00',
+                )}${chB(
+                    'TOPS por squad',
+                    cT.map((x) => x.r),
+                    cT.map((x) => x.t[0]),
+                    '#ffc000',
+                )}${chB(
+                    'Puntos por squad',
+                    rr.map((x) => x.r),
+                    rr.map((x) => x.pts),
+                    '#2f9bff',
+                )}${chB(
+                    'Top 10 jugadores por kills',
+                    pp.slice(0, 10).map((x) => x.j),
+                    pp.slice(0, 10).map((x) => x.k),
+                    '#ff7a00',
+                )}</div>
+<div class=cg style="margin-top:10px">${chL(
+                    'Evolución semanal (últimas 12 semanas)',
+                    wl.map((x) => 'S' + x[1]),
+                    [
+                        { n: 'Kills', c: '#ff7a00', v: ev.map((x) => x.k) },
+                        { n: 'Puntos', c: '#2f9bff', v: ev.map((x) => x.p) },
+                        { n: 'TOPS', c: '#ffc000', v: ev.map((x) => x.t) },
+                    ],
+                )}</div></div>`;
+            };
+            V.ros = () =>
+                `<h2>Rosters</h2><div class=bar><input id=nr placeholder="Nombre del nuevo roster"><button class=b onclick="addR()">+ Agregar roster</button><span class=mu>Clic en un roster para abrir su hoja de datos</span></div>` +
+                tb(
+                    ['#', 'Roster', 'Jugadores activos', 'Estado', ''],
+                    S.R.map((x, i) => {
+                        const n = S.J.filter((j) => j.r == x.id && j.e).length;
+                        return `<tr class=ck onclick="S.ro='${x.id}';go('data')"><td>${i + 1}<td>${ED == x.id ? `<input id=en value="${esc(x.n)}" onclick="event.stopPropagation()">` : `<b>${esc(x.n)}</b>`}<td>${n}<td>${n > 12 ? '⚠ más de 12 activos' : n ? 'OK' : 'Sin jugadores'}<td onclick="event.stopPropagation()">${ED == x.id ? `<button class=b onclick="saveR('${x.id}')">Guardar</button>` : `<button onclick="ED='${x.id}';render()">Editar</button>`} <button class="${DL == x.id ? 'b dg' : 'dg'}" onclick="delR('${x.id}')">${DL == x.id ? 'Confirmar' : 'Eliminar'}</button>`;
+                    }),
+                );
+            function importXL() {
+                const C = {},
+                    byN = {},
+                    rid = {};
+                S.J.forEach((j) => (byN[j.n] = j));
+                S.R.forEach((r) => (rid[r.n] = r.id));
+                IMP.forEach(([sq, f, jn, k, p]) => {
+                    const r = rid[sq],
+                        j = byN[jn];
+                    if (!r || !j) return;
+                    const d = ((C[r] = C[r] || {})[f] = C[r][f] || {
+                        a: [],
+                        s: {},
+                    });
+                    if (j.r != r && !d.a.includes(j.id)) d.a.push(j.id);
+                    SAL.forEach((z, i) => {
+                        const s = (d.s[z.k] = d.s[z.k] || {});
+                        if (p[i] != null && s.p == null) s.p = p[i];
+                        if (k[i] != null) {
+                            s.k = s.k || {};
+                            s.k[j.id] = k[i];
+                        }
+                    });
+                });
+                S.C = C;
+                S.cfg.y = 2026;
+                S.cfg.m = 11;
+            }
+            function impBtn() {
+                if (DL != 'imp') {
+                    DL = 'imp';
+                    return render();
+                }
+                importXL();
+                DL = null;
+                sv();
+                render();
+                toast('Datos de noviembre cargados');
+            }
+            function resumen(r, ro) {
+                const a = A(),
+                    q = (FL.q = FL.q || { y: S.cfg.y, m: S.cfg.m }),
+                    mmF = (y) =>
+                        [
+                            ...new Set(
+                                a.R.filter((x) => x.y == y)
+                                    .map((x) => x.m)
+                                    .concat(y == S.cfg.y ? [S.cfg.m] : []),
+                            ),
+                        ].sort((x, y) => x - y);
+                let mm = mmF(q.y);
+                if (!mm.includes(q.m) && mm.length) q.m = mm[mm.length - 1];
+                const lv = q.y == S.cfg.y && q.m == S.cfg.m,
+                    ord = (j) => S.J.findIndex((x) => x.n == j),
+                    mp = a.P.filter(
+                        (x) => x.r == ro.n && x.y == q.y && x.m == q.m,
+                    ),
+                    rows = aggP(mp).sort((x, y) => ord(x.j) - ord(y.j)),
+                    fs = dd(q.y, q.m),
+                    ws = [
+                        ...new Set(
+                            mp.map((x) => x.w).concat(lv ? fs.map(wk) : []),
+                        ),
+                    ].sort((x, y) => x - y),
+                    w = ws.includes(+FL.w) ? +FL.w : ws[0],
+                    wr = aggP(mp.filter((x) => x.w == w)).sort(
+                        (x, y) => ord(x.j) - ord(y.j),
+                    ),
+                    hs = [0, 1, 2, 3].map(() => ({ pk: 0, pp: 0 })),
+                    ym = [
+                        ...new Set(a.R.map((x) => x.y).concat(S.cfg.y)),
+                    ].sort(),
+                    mk = rows.slice().sort((x, y) => y.k - x.k)[0],
+                    tr = (l) =>
+                        l.map(
+                            (x) =>
+                                `<tr><td>${esc(x.j)}<td>${x.k}<td>${x.pa}<td>${nf(x.pts)}`,
+                        );
+                if (lv)
+                    fs.filter((f) => wk(f) == w).forEach((f) =>
+                        calc(r, f).h.forEach((h, i) => {
+                            hs[i].pk += h.pk;
+                            hs[i].pp += h.pp;
+                        }),
+                    );
+                return `<div class=bar><b>Mes consulta</b><select onchange="FL.q.m=+this.value;FL.w='';render()">${mm.map((x) => `<option value=${x}${x == q.m ? ' selected' : ''}>${MES[x - 1]}`).join('')}</select><select onchange="FL.q.y=+this.value;FL.w='';render()">${ym.map((x) => `<option${x == q.y ? ' selected' : ''}>${x}`).join('')}</select><span class=mu>Solo cambia estos resúmenes; la captura sigue en ${MES[S.cfg.m - 1]} ${S.cfg.y}</span></div>
+<div class=bar style="align-items:flex-start"><div style="flex:1;min-width:280px"><h3>Resumen del mes consultado</h3>${tb(['Jugador', 'Kills', 'Partidas', 'Puntos'], tr(rows))}<p class=mu>Jugador con más kills: <b>${mk ? esc(mk.j) : '—'}</b></p></div>
+<div style="flex:1;min-width:280px"><h3>Estadísticas del jugador · semana <select onchange="FL.w=this.value;render()">${ws.map((x) => `<option${x == w ? ' selected' : ''}>${x}`).join('')}</select> · ${q.y}</h3>${tb(['Jugador', 'Kills', 'Partidas', 'Puntos'], tr(wr))}
+<h3>Estadísticas de horarios · semana ${w || ''}</h3>${lv ? tb(['Horario', 'Pts kills', 'Pts posición', 'Total'], hs.map((h, i) => `<tr><td>${HOR[i]}<td>${nf(h.pk)}<td>${h.pp}<td>${nf(h.pk + h.pp)}`).concat(`<tr><th>TOTAL SEMANA<th>${nf(hs.reduce((s, h) => s + h.pk, 0))}<th>${hs.reduce((s, h) => s + h.pp, 0)}<th>${nf(hs.reduce((s, h) => s + h.pk + h.pp, 0))}`)) : '<p class=mu>Disponible solo para el mes en captura (el histórico no guarda el detalle por horario).</p>'}</div></div>`;
+            }
+            function addR() {
+                const n = $('#nr').value.trim();
+                if (!n) return;
+                if (S.R.length >= 14) return toast('Máximo 14 squads');
+                if (S.R.some((x) => x.n.toLowerCase() == n.toLowerCase()))
+                    return toast('Ya existe un roster con ese nombre');
+                S.R.push({ id: uid('r'), n });
+                sv();
+                render();
+            }
+            function saveR(id) {
+                const n = $('#en').value.trim(),
+                    x = S.R.find((r) => r.id == id);
+                if (!n) return;
+                if (
+                    S.R.some(
+                        (r) =>
+                            r.id != id && r.n.toLowerCase() == n.toLowerCase(),
+                    )
+                )
+                    return toast('Nombre repetido');
+                H.R.forEach((h) => {
+                    if (h.r == x.n) h.r = n;
+                });
+                H.P.forEach((h) => {
+                    if (h.r == x.n) h.r = n;
+                    if (h.o == x.n) h.o = n;
+                });
+                HD = 1;
+                x.n = n;
+                ED = null;
+                sv();
+                render();
+            }
+            function delR(id) {
+                if (DL != id) {
+                    DL = id;
+                    return render();
+                }
+                S.R = S.R.filter((x) => x.id != id);
+                delete S.C[id];
+                S.J.forEach((j) => {
+                    if (j.r == id) j.r = '';
+                });
+                if (S.ro == id) S.ro = (S.R[0] || {}).id;
+                DL = null;
+                sv();
+                render();
+            }
+            V.data = () => {
+                const r = S.ro,
+                    ro = S.R.find((x) => x.id == r);
+                if (!ro)
+                    return '<h2>Hoja de datos</h2><p class=mu>Crea un roster primero.</p>';
+                const un = UN.length
+                    ? `<div class=un><b>Nombres sin reconocer en la captura</b> — asígnalos a un jugador (se guarda su nombre en el juego):${UN.map((u, i) => `<div class=bar><span>«${esc(u.g)}» · ${u.k} kills · ${u.sala}</span><select id=u${i}><option value="">Elegir jugador${S.J.map((j) => `<option value="${j.id}">${esc(j.n)} (${esc((S.R.find((x) => x.id == j.r) || { n: 's/r' }).n)})`).join('')}</select><button class=b onclick="asg(${i})">Asignar</button><button onclick="UN.splice(${i},1);render()">Ignorar</button></div>`).join('')}</div>`
+                    : '';
+                return (
+                    `<h2>Hoja de datos · ${esc(ro.n)}</h2><div class=bar><select onchange="IM=null;S.ro=this.value;sv();render()">${S.R.map((x) => `<option value=${x.id}${x.id == r ? ' selected' : ''}>${esc(x.n)}`).join('')}</select><span class=mu>${MES[S.cfg.m - 1]} ${S.cfg.y} · puntos por posición y valor por kill tomados de Configuración</span></div>${panel(r, ro)}${resumen(r, ro)}` +
+                    dd(S.cfg.y, S.cfg.m)
+                        .map((f) => block(r, f))
+                        .join('')
+                );
+            };
+            function block(r, f) {
+                const c = calc(r, f),
+                    d = (S.C[r] || {})[f] || { a: [], s: {} },
+                    t = new Date(f + 'T00:00:00'),
+                    js = (i) => S.J.find((x) => x.id == i) || { n: '?' },
+                    I = (t, k, i, v, ph) =>
+                        `<input class=n inputmode=decimal data-r="${r}" data-f="${f}" data-t="${t}" data-k="${k || ''}" data-j="${i || ''}" value="${v ?? ''}" placeholder="${ph || ''}" oninput="E(this)">`,
+                    own = S.J.filter((j) => j.r == r && j.e).map((j) => j.id),
+                    pl = SAL.map(({ k }) => d.s[k] || {});
+                const row = (i, ap) =>
+                    `<tr><td>${esc(js(i).n)}${ap ? `<span class=tg>APOYO</span> <button class=dg onclick="rap('${r}','${f}','${i}')">✕</button>` : ''}${SAL.map(({ k }, x) => `<td class=c>${I('k', k, i, (pl[x].k || {})[i])}`).join('')}<td class=c id="pt-${r}-${f}-${i}"><b>${c.P[i].k}</b>`;
+                const oth = S.J.filter(
+                    (j) => j.e && j.r != r && !(d.a || []).includes(j.id),
+                );
+                return `<div class=blk id="b-${f}"><h3>${DIA[t.getDay()]} ${t.getDate()}/${t.getMonth() + 1} · Semana ${wk(f)}</h3><div class=w><table><tr><th rowspan=2>Jugador${HOR.map((h) => `<th colspan=2 class=c>${h}`).join('')}<th rowspan=2 class=c>Total</tr><tr>${SAL.map((s) => `<th class=c>S${s.s}`).join('')}</tr>
+<tr><td class=mu>Puesto${SAL.map(({ k }, x) => `<td class=c>${I('p', k, '', pl[x].p)}`).join('')}<td>
+${own.map((i) => row(i, 0)).join('')}${(d.a || []).map((i) => row(i, 1)).join('')}<tfoot id="ft-${r}-${f}">${foot(c)}</tfoot></table></div>
+<div class=bar><select onchange="ap('${r}','${f}',this.value)"><option value="">+ Jugador de apoyo (solo este día)${oth.map((j) => `<option value="${j.id}">${esc(j.n)} (${esc((S.R.find((x) => x.id == j.r) || { n: 's/r' }).n)})`).join('')}</select></div><div class=sm id="sm-${r}-${f}">${summ(c)}</div></div>`;
+            }
+            const foot = (c) =>
+                [
+                    ['Kills squad', 'ks'],
+                    ['Pts kills', 'pk'],
+                    ['Pts posición', 'pp'],
+                    ['Total sala', 'tot'],
+                ]
+                    .map(
+                        ([l, k]) =>
+                            `<tr><th>${l}${SAL.map((s) => `<th class=c>${nf(c.sal[s.k][k])}`).join('')}<th class=c>${l == 'Kills squad' ? c.t.k : l == 'Pts kills' ? c.t.pk : l == 'Pts posición' ? c.t.pp : c.t.pts}</tr>`,
+                    )
+                    .join('');
+            const summ = (c) =>
+                c.h
+                    .map(
+                        (h, i) =>
+                            `<span><b>${HOR[i]}</b> · kills ${h.k} · pts kills ${nf(h.pk)} · pts pos ${h.pp} · total ${nf(h.tot)}</span>`,
+                    )
+                    .join('') +
+                `<span><b>Día</b> · partidas ${c.t.part} · pts ${nf(c.t.pts)} · tops ${c.t.t[0]} / 2.º ${c.t.t[1]} / 3.º ${c.t.t[2]} / 4.º+ ${c.t.t[3]}</span>`;
+            function U(r, f) {
+                const c = calc(r, f);
+                $(`#ft-${r}-${f}`).innerHTML = foot(c);
+                $(`#sm-${r}-${f}`).innerHTML = summ(c);
+                c.ids.forEach((i) => {
+                    const e = document.getElementById(`pt-${r}-${f}-${i}`);
+                    if (e) e.innerHTML = `<b>${c.P[i].k}</b>`;
+                });
+            }
+            function E(el) {
+                const { r, f, t, k, j } = el.dataset,
+                    s = cs(cd(r, f), k),
+                    v = el.value.trim();
+                if (t == 'k') {
+                    s.k = s.k || {};
+                    if (v === '') delete s.k[j];
+                    else if (num(v) != null) s.k[j] = +v;
+                } else {
+                    if (v === '') delete s[t];
+                    else if (num(v) != null) s[t] = +v;
+                }
+                U(r, f);
+                sv();
+            }
+            function ap(r, f, i) {
+                if (!i) return;
+                cd(r, f).a.push(i);
+                sv();
+                render();
+            }
+            function rap(r, f, i) {
+                const d = cd(r, f);
+                d.a = d.a.filter((x) => x != i);
+                Object.values(d.s).forEach((s) => s.k && delete s.k[i]);
+                sv();
+                render();
+            }
+            const norm = (s) =>
+                String(s || '')
+                    .toLowerCase()
+                    .normalize('NFD')
+                    .replace(/[^a-z0-9]/g, '');
+            const cf = (s) => norm(s).replace(/0/g, 'o').replace(/[1il]/g, 'l');
+            const lev = (a, b) => {
+                if (Math.abs(a.length - b.length) > 1) return 9;
+                const d = [...Array(a.length + 1)].map((_, i) => [i]);
+                for (let j = 1; j <= b.length; j++) d[0][j] = j;
+                for (let i = 1; i <= a.length; i++)
+                    for (let j = 1; j <= b.length; j++)
+                        d[i][j] = Math.min(
+                            d[i - 1][j] + 1,
+                            d[i][j - 1] + 1,
+                            d[i - 1][j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1),
+                        );
+                return d[a.length][b.length];
+            };
+            function find(g, r) {
+                const n = norm(g);
+                if (!n) return null;
+                const nm = (j) =>
+                        [j.n].concat((j.g || '').split(',')).filter(Boolean),
+                    m = (j, f) => j.e && nm(j).some(f),
+                    ex = (j) => m(j, (a) => norm(a) == n),
+                    cn = (j) => m(j, (a) => cf(a) == cf(g)),
+                    fz = (j) =>
+                        cf(g).length >= 5 &&
+                        m(
+                            j,
+                            (a) => cf(a).length >= 5 && lev(cf(a), cf(g)) <= 1,
+                        );
+                for (const t of [ex, cn, fz]) {
+                    const c = S.J.filter(t),
+                        k = c.find((j) => j.r == r);
+                    if (k) return k;
+                    if (c.length && (t != fz || c.length == 1)) return c[0];
+                }
+                return null;
+            }
+            let IM = null;
+            const lab = (f) => {
+                    const t = new Date(f + 'T00:00:00');
+                    return (
+                        DIA[t.getDay()] +
+                        ' ' +
+                        t.getDate() +
+                        '/' +
+                        (t.getMonth() + 1)
+                    );
+                },
+                rn = (id) =>
+                    (S.R.find((x) => x.id == id) || { n: 'sin roster' }).n;
+            const imNew = () => {
+                const ds = dd(S.cfg.y, S.cfg.m),
+                    t = iso(new Date());
+                return {
+                    f: ds.filter((x) => x <= t).pop() || ds[0],
+                    h: 0,
+                    s: 1,
+                    rows: null,
+                    p: '',
+                    url: '',
+                    det: '',
+                    ok: 0,
+                };
+            };
+            const imK = () => IM.h + 7 + 'S' + IM.s,
+                imHas = (r, k) => {
+                    const s = ((S.C[r] || {})[IM.f] || { s: {} }).s[k] || {};
+                    return (
+                        num(s.p) != null || Object.keys(s.k || {}).length > 0
+                    );
+                };
+            function imAuto(r) {
+                IM.s = imHas(r, IM.h + 7 + 'S1') ? 2 : 1;
+            }
+            function imSet(k, v) {
+                IM[k] = k == 'f' ? v : +v;
+                if (k != 's') imAuto(S.ro);
+                IM.ok = 0;
+                render();
+            }
+            async function leer(inp, r) {
+                const file = inp.files[0];
+                inp.value = '';
+                if (!file) return;
+                IM = IM || imNew();
+                toast('Leyendo captura…');
+                try {
+                    const fd = new FormData();
+                    fd.append('image', file);
+                    const x = await api(
+                        'POST',
+                        '/mythic/api/captures/read',
+                        fd,
+                    );
+                    IM.url = await new Promise((z) => {
+                        const fr = new FileReader();
+                        fr.onload = () => z(fr.result);
+                        fr.readAsDataURL(file);
+                    });
+                    IM.p = num(x.puesto) ?? '';
+                    IM.det = x.fecha || '';
+                    IM.ok = 0;
+                    IM.rows = (x.jugadores || []).map((q) => {
+                        const j = find(q.juego, r);
+                        return {
+                            g: q.juego,
+                            k: num(q.kills) ?? '',
+                            j: j ? j.id : '',
+                        };
+                    });
+                    render();
+                } catch (e) {
+                    toast(e.message || 'No se pudo leer la captura');
+                }
+            }
+            function panel(r, ro) {
+                IM = IM || imNew();
+                const ds = dd(S.cfg.y, S.cfg.m),
+                    k = imK(),
+                    has = imHas(r, k),
+                    jo = (v) =>
+                        `<option value="">— elegir jugador —<option value="x"${v == 'x' ? ' selected' : ''}>Ignorar esta fila<optgroup label="Roster ${esc(ro.n)}">${S.J.filter(
+                            (j) => j.e && j.r == r,
+                        )
+                            .map(
+                                (j) =>
+                                    `<option value="${j.id}"${j.id == v ? ' selected' : ''}>${esc(j.n)}`,
+                            )
+                            .join(
+                                '',
+                            )}</optgroup><optgroup label="Apoyo (otros rosters)">${S.J.filter(
+                            (j) => j.e && j.r != r,
+                        )
+                            .map(
+                                (j) =>
+                                    `<option value="${j.id}"${j.id == v ? ' selected' : ''}>${esc(j.n)} · ${esc(rn(j.r))}`,
+                            )
+                            .join('')}</optgroup>`,
+                    rv = IM.rows
+                        ? `<div class=bar style="align-items:flex-start">${IM.url ? `<img src="${IM.url}" alt="captura" style="max-width:240px;border-radius:6px">` : ''}<div style="flex:1;min-width:300px"><div class=bar><label>Puesto <input class=n value="${esc(IM.p)}" oninput="IM.p=this.value"></label><span class=mu>${IM.det ? 'La captura indica ' + esc(IM.det) + ' · verifica fecha y horario' : ''}</span></div>${tb(
+                              ['Nombre en el juego', 'Kills', 'Jugador', ''],
+                              IM.rows.map(
+                                  (q, i) =>
+                                      `<tr><td>«${esc(q.g)}»<td><input class=n value="${q.k}" oninput="IM.rows[${i}].k=this.value"><td><select onchange="IM.rows[${i}].j=this.value;render()">${jo(q.j)}</select><td>${q.j && q.j != 'x' && (S.J.find((z) => z.id == q.j) || {}).r != r ? '<span class=tg>APOYO</span>' : ''}`,
+                              ),
+                          )}
+<div class=bar>${has ? '<span class=mu>Esta sala ya tiene datos.</span>' : ''}<button class="${IM.ok ? 'b dg' : 'b'}" onclick="imApply('${r}')">${IM.ok ? 'Reemplazar los datos de la sala' : 'Aplicar a ' + HOR[IM.h] + ' · S' + IM.s}</button><button onclick="IM.rows=null;IM.url='';render()">Cancelar</button></div></div></div>`
+                        : '';
+                return `<div class=un><b>Cargar captura</b> — roster <b>${esc(ro.n)}</b><div class=bar><select onchange="imSet('f',this.value)">${ds.map((f) => `<option value="${f}"${f == IM.f ? ' selected' : ''}>${lab(f)}`).join('')}</select><select onchange="imSet('h',this.value)">${HOR.map((h, i) => `<option value=${i}${i == IM.h ? ' selected' : ''}>${h}`).join('')}</select><select onchange="imSet('s',this.value)"><option value=1${IM.s == 1 ? ' selected' : ''}>S1<option value=2${IM.s == 2 ? ' selected' : ''}>S2</select><label style="cursor:pointer;background:var(--ac);color:#fff;border-radius:6px;padding:5px 9px">📷 Subir captura<input type=file accept="image/*" hidden onchange="leer(this,'${r}')"></label></div>${rv}</div>`;
+            }
+            function imApply(r) {
+                const k = imK(),
+                    d = cd(r, IM.f),
+                    rows = IM.rows.filter((x) => x.j != 'x');
+                if (rows.some((x) => !x.j))
+                    return toast('Elige el jugador de cada fila (o ignórala)');
+                if (rows.some((x) => num(x.k) == null))
+                    return toast('Falta alguna kill');
+                const ids = rows.map((x) => x.j);
+                if (new Set(ids).size < ids.length)
+                    return toast('Hay un jugador repetido');
+                if (imHas(r, k) && !IM.ok) {
+                    IM.ok = 1;
+                    return render();
+                }
+                const s2 = cs(d, k);
+                s2.k = {};
+                if (num(IM.p) != null) s2.p = +IM.p;
+                rows.forEach((x) => {
+                    const j = S.J.find((z) => z.id == x.j);
+                    s2.k[j.id] = +x.k;
+                    if (j.r != r && !d.a.includes(j.id)) d.a.push(j.id);
+                    const g = (j.g || '').split(',').filter(Boolean);
+                    if (
+                        x.g &&
+                        norm(x.g) != norm(j.n) &&
+                        !g.some((a) => norm(a) == norm(x.g))
+                    ) {
+                        g.push(x.g);
+                        j.g = g.join(',');
+                    }
+                });
+                const f = IM.f;
+                IM = null;
+                sv();
+                render();
+                toast('Captura aplicada');
+                const e = document.getElementById('b-' + f);
+                if (e) e.scrollIntoView();
+            }
+            V.jug = () => {
+                const L = S.J.filter((j) => !FL.p || j.r == FL.p),
+                    ro = (v) =>
+                        `<option value="">Sin roster${S.R.map((x) => `<option value=${x.id}${x.id == v ? ' selected' : ''}>${esc(x.n)}`).join('')}`;
+                return (
+                    `<h2>Jugadores</h2><div class=bar><select onchange="FL.p=this.value;render()"><option value="">Todos los rosters${S.R.map((x) => `<option value=${x.id}${x.id == FL.p ? ' selected' : ''}>${esc(x.n)}`).join('')}</select><input id=jn placeholder="Nombre real"><input id=jg placeholder="Nombre en el juego"><button class=b onclick="addJ()">+ Agregar jugador</button><span class=mu>${L.length} jugadores</span></div>` +
+                    tb(
+                        [
+                            'Nombre real',
+                            'Nombre en el juego (varios: separados por coma)',
+                            'Roster',
+                            'Estado',
+                            '',
+                        ],
+                        L.map(
+                            (j) =>
+                                `<tr><td><input value="${esc(j.n)}" onchange="uj('${j.id}','n',this.value)"><td><input value="${esc(j.g)}" placeholder="como sale en la captura" onchange="uj('${j.id}','g',this.value)"><td><select onchange="uj('${j.id}','r',this.value)">${ro(j.r)}</select><td><select onchange="uj('${j.id}','e',this.value)"><option value=1${j.e ? ' selected' : ''}>Activo<option value=0${j.e ? '' : ' selected'}>Inactivo</select><td><button class="${DL == j.id ? 'b dg' : 'dg'}" onclick="delJ('${j.id}')">${DL == j.id ? 'Confirmar' : 'Eliminar'}</button>`,
+                        ),
+                    )
+                );
+            };
+            function addJ() {
+                const n = $('#jn').value.trim();
+                if (!n) return;
+                if (S.J.length >= 300) return toast('Máximo 300 jugadores');
+                if (FL.p && S.J.filter((x) => x.e && x.r == FL.p).length >= 12)
+                    return toast('Máximo 12 jugadores activos por squad');
+                if (S.J.some((x) => x.n.toLowerCase() == n.toLowerCase()))
+                    return toast('Ya existe un jugador con ese nombre');
+                S.J.push({
+                    id: uid('j'),
+                    n,
+                    g: $('#jg').value.trim(),
+                    r: FL.p || '',
+                    e: 1,
+                });
+                sv();
+                render();
+            }
+            function uj(id, k, v) {
+                const j = S.J.find((x) => x.id == id),
+                    o = { ...j };
+                v = k == 'e' ? +v : v.trim();
+                if (k == 'n') {
+                    if (!v) return render();
+                    if (
+                        S.J.some(
+                            (x) =>
+                                x.id != id &&
+                                x.n.toLowerCase() == v.toLowerCase(),
+                        )
+                    ) {
+                        toast('Ya existe un jugador con ese nombre');
+                        return render();
+                    }
+                    H.P.forEach((h) => {
+                        if (h.j == j.n) h.j = v;
+                    });
+                    HD = 1;
+                }
+                j[k] = v;
+                if (
+                    j.e &&
+                    j.r &&
+                    S.J.filter((x) => x.e && x.r == j.r).length > 12
+                ) {
+                    Object.assign(j, o);
+                    toast('Máximo 12 jugadores activos por squad');
+                    return render();
+                }
+                sv();
+                render();
+            }
+            function delJ(id) {
+                if (DL != id) {
+                    DL = id;
+                    return render();
+                }
+                S.J = S.J.filter((j) => j.id != id);
+                DL = null;
+                sv();
+                render();
+            }
+            V.cie = () => {
+                const L = live(),
+                    rr = aggR(L.R),
+                    dup = [
+                        ...new Set(
+                            L.R.filter((x) =>
+                                H.R.some(
+                                    (h) =>
+                                        h.y == x.y && h.m == x.m && h.r == x.r,
+                                ),
+                            ).map((x) => x.r),
+                        ),
+                    ];
+                return (
+                    `<h2>Cierre de mes</h2><p>Mes en captura: <b>${MES[S.cfg.m - 1]} ${S.cfg.y}</b> · pendientes de archivar: <b>${L.P.length}</b> registros de jugador-día en <b>${rr.length}</b> squads.</p>
+<p class=mu>Cerrar el mes archiva los registros en el histórico, limpia las capturas y avanza al siguiente mes.</p>${dup.length ? `<p>⚠ Ya archivados en este período (se reemplazarán solo estos squads, el resto del histórico no se toca): <b>${dup.map(esc).join(', ')}</b></p>` : ''}` +
+                    tb(
+                        ['Squad', 'Partidas', 'Kills', 'Tops', 'Puntos'],
+                        rr.map(
+                            (x) =>
+                                `<tr><td><b>${esc(x.r)}</b><td>${x.part}<td>${x.k}<td>${x.t[0]}<td>${x.pts}`,
+                        ),
+                    ) +
+                    `<div class=bar><button class="${CM ? 'b dg' : 'b'}" onclick="closeM()">${CM ? 'Confirmar cierre de ' + MES[S.cfg.m - 1] : 'Cerrar mes automático'}</button>${CM ? '<button onclick="CM=0;render()">Cancelar</button>' : ''}</div>`
+                );
+            };
+            function closeM() {
+                if (!CM) {
+                    CM = 1;
+                    return render();
+                }
+                const L = live();
+                if (!L.R.length) {
+                    CM = 0;
+                    render();
+                    return toast('No hay capturas para archivar');
+                }
+                const { y, m } = S.cfg,
+                    rs = new Set(L.R.map((x) => x.r)),
+                    out = (x) => !(x.y == y && x.m == m && rs.has(x.r));
+                H.P = H.P.filter(out).concat(L.P);
+                H.R = H.R.filter(out).concat(L.R);
+                S.C = {};
+                FL.d = { y, m, s: '', r: '', j: '' };
+                m == 12 ? (S.cfg.y++, (S.cfg.m = 1)) : S.cfg.m++;
+                CM = 0;
+                sv(1);
+                toast(
+                    'Mes archivado. Ahora capturas ' +
+                        MES[S.cfg.m - 1] +
+                        ' ' +
+                        S.cfg.y,
+                );
+                go('hist');
+            }
+            V.hist = () => {
+                const F = FL.h,
+                    R = H.R.filter((x) => ok(x, F)),
+                    P = H.P.filter((x) => ok(x, F)),
+                    m = {};
+                R.forEach((x) => {
+                    const k = x.y * 100 + x.m + '|' + x.r,
+                        a =
+                            m[k] ||
+                            (m[k] = {
+                                y: x.y,
+                                m: x.m,
+                                r: x.r,
+                                part: 0,
+                                k: 0,
+                                pts: 0,
+                                t: [0, 0, 0, 0],
+                            });
+                    a.part += x.part;
+                    a.k += x.k;
+                    a.pts += x.pts;
+                    x.t.forEach((v, i) => (a.t[i] += v));
+                });
+                const rows = Object.values(m).sort(
+                        (a, b) =>
+                            b.y * 100 + b.m - (a.y * 100 + a.m) ||
+                            b.pts - a.pts,
+                    ),
+                    sel = (k, l) =>
+                        `<select onchange="fl('h','${k}',this.value)">${l}</select>`;
+                return (
+                    `<h2>Histórico</h2><div class=bar>${sel('y', opt([...new Set(H.R.map((x) => x.y))].sort(), F.y, 'Año'))}${sel(
+                        'm',
+                        opt(
+                            [...new Set(H.R.map((x) => x.m))].sort(
+                                (a, b) => a - b,
+                            ),
+                            F.m,
+                            'Mes',
+                            (x) => MES[x - 1],
+                        ),
+                    )}${sel('r', opt([...new Set(H.R.map((x) => x.r))].sort(), F.r, 'Roster'))}</div><h3>Squads por mes</h3>` +
+                    tb(
+                        [
+                            'Mes',
+                            'Squad',
+                            'Partidas',
+                            'Kills',
+                            'Tops',
+                            'Puntos',
+                            '2.º',
+                            '3.º',
+                            '4.º+',
+                        ],
+                        rows.map(
+                            (x) =>
+                                `<tr><td>${MES[x.m - 1]} ${x.y}<td><b>${esc(x.r)}</b><td>${x.part}<td>${x.k}<td>${x.t[0]}<td>${x.pts}<td>${x.t[1]}<td>${x.t[2]}<td>${x.t[3]}`,
+                        ),
+                    ) +
+                    `<h3>Jugadores</h3>` +
+                    tb(
+                        [
+                            '#',
+                            'Jugador',
+                            'Roster',
+                            'Kills',
+                            'Partidas',
+                            'Tops',
+                            'Puntos',
+                            'Apoyo',
+                        ],
+                        aggP(P)
+                            .slice(0, 50)
+                            .map(
+                                (x, i) =>
+                                    `<tr><td>${i + 1}<td><b>${esc(x.j)}</b><td>${esc(x.r)}<td>${x.k}<td>${x.pa}<td>${x.t}<td>${x.pts}<td>${x.ap}`,
+                            ),
+                    )
+                );
+            };
+            V.cfg =
+                () => `<h2>Configuración</h2><div class=bar><label>Año de captura <input class=n style="width:80px" value="${S.cfg.y}" onchange="cc('y',this.value)"></label><label>Mes de captura <select onchange="cc('m',this.value)">${MES.map((x, i) => `<option value=${i + 1}${i + 1 == S.cfg.m ? ' selected' : ''}>${x}`).join('')}</select></label></div>
+<p class=mu>Cambiar el mes no mueve capturas ya hechas: usa «Cerrar mes» para avanzar.</p><h3>Valor por kill</h3><div class=bar><label>Puntos por kill (igual en todos los horarios) <input class=n value="${S.cfg.vk ?? 1}" onchange="cp('vk',this.value)"></label></div><h3>Puntos por posición</h3><div class=g style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))">${S.cfg.pos.map((v, i) => `<label>Puesto ${i + 1} <input class=n value="${v}" onchange="cp(${i},this.value)"></label>`).join('')}</div>
+<h3>Horarios y salas</h3><p>${HOR.map((h) => `${h}: S1, S2`).join(' · ')} <span class=mu>(lunes a jueves)</span></p><h3>Datos</h3><div class=bar><button class="${DL == 'imp' ? 'b dg' : 'b'}" onclick="impBtn()">${DL == 'imp' ? 'Confirmar: reemplaza las capturas del mes' : 'Cargar datos de noviembre del Excel'}</button><button class="${DL == 'all' ? 'b dg' : 'dg'}" onclick="reset()">${DL == 'all' ? 'Confirmar: borrar todo' : 'Restablecer datos de ejemplo'}</button></div>`;
+            function cc(k, v) {
+                S.cfg[k] = +v;
+                FL.d.y = S.cfg.y;
+                FL.d.m = S.cfg.m;
+                sv();
+                render();
+            }
+            function cp(i, v) {
+                const n = num(v);
+                if (n != null) {
+                    if (i == 'vk') S.cfg.vk = n;
+                    else S.cfg.pos[i] = n;
+                }
+                sv();
+            }
+            function reset() {
+                if (DL != 'all') {
+                    DL = 'all';
+                    return render();
+                }
+                const v = S.v;
+                S = fresh();
+                S.v = v;
+                H = { P: [], R: [] };
+                DL = null;
+                sv(1);
+                render();
+            }
+            /* ===== navegación ===== */
+            /* ===== banners ===== */
+            let BN = null;
+            const RC = {
+                    Beta: '#2f6bff',
+                    Sigma: '#ff2d3d',
+                    Xi: '#ff4fa0',
+                    Alpha: '#19d3da',
+                    Delta: '#22d36b',
+                    Kappa: '#ff9f1c',
+                    Princess: '#ff4fd8',
+                    Whiskey: '#ffd84a',
+                    Tango: '#7dd3fc',
+                    Charlie: '#c084fc',
+                    Queens: '#f472b6',
+                },
+                rc = (n) =>
+                    RC[n] ||
+                    ['#60a5fa', '#34d399', '#fbbf24', '#f87171', '#a78bfa'][
+                        [...String(n)].reduce(
+                            (a, c) => a + c.charCodeAt(0),
+                            0,
+                        ) % 5
+                    ],
+                FF = '"Arial Black",Impact,"Segoe UI",Arial,sans-serif';
+            function tx(c, t, x, y, sz, col, o = {}) {
+                const f = (o.i === false ? '' : 'italic ') + '900 ';
+                let z = sz;
+                c.textAlign = o.al || 'center';
+                c.textBaseline = 'middle';
+                c.font = f + z + 'px ' + FF;
+                if (o.mw)
+                    while (c.measureText(t).width > o.mw && z > 10) {
+                        z -= 2;
+                        c.font = f + z + 'px ' + FF;
+                    }
+                c.save();
+                if (o.glow) {
+                    c.shadowColor = o.glow;
+                    c.shadowBlur = o.gb || 16;
+                }
+                if (o.st) {
+                    c.lineWidth = o.sw || 4;
+                    c.strokeStyle = o.st;
+                    c.lineJoin = 'round';
+                    c.strokeText(t, x, y);
+                }
+                c.fillStyle = col;
+                c.fillText(t, x, y);
+                c.restore();
+            }
+            function rr(c, x, y, w, h, r) {
+                c.beginPath();
+                c.moveTo(x + r, y);
+                c.arcTo(x + w, y, x + w, y + h, r);
+                c.arcTo(x + w, y + h, x, y + h, r);
+                c.arcTo(x, y + h, x, y, r);
+                c.arcTo(x, y, x + w, y, r);
+                c.closePath();
+            }
+            function pn(c, x, y, w, h, col, fill) {
+                c.save();
+                c.shadowColor = col;
+                c.shadowBlur = 20;
+                c.fillStyle = fill || '#0b0618dd';
+                rr(c, x, y, w, h, 12);
+                c.fill();
+                c.strokeStyle = col;
+                c.lineWidth = 3;
+                c.stroke();
+                c.restore();
+            }
+            function bg(c, w, h) {
+                const g = c.createLinearGradient(0, 0, w, h);
+                g.addColorStop(0, '#1a0b3a');
+                g.addColorStop(0.5, '#2b0f5c');
+                g.addColorStop(1, '#120626');
+                c.fillStyle = g;
+                c.fillRect(0, 0, w, h);
+                [
+                    [0.2, 0.2, '#7c3aed'],
+                    [0.85, 0.15, '#a855f7'],
+                    [0.5, 0.8, '#6d28d9'],
+                ].forEach(([x, y, k]) => {
+                    const r = c.createRadialGradient(
+                        w * x,
+                        h * y,
+                        0,
+                        w * x,
+                        h * y,
+                        w * 0.45,
+                    );
+                    r.addColorStop(0, k + '88');
+                    r.addColorStop(1, k + '00');
+                    c.fillStyle = r;
+                    c.fillRect(0, 0, w, h);
+                });
+                c.save();
+                for (let i = 0; i < 30; i++) {
+                    const x = (i * 397) % w,
+                        y = (i * 211) % h,
+                        z = 18 + ((i * 37) % 40);
+                    c.globalAlpha = 0.1 + (i % 4) * 0.04;
+                    c.fillStyle = i % 2 ? '#c4b5fd' : '#8b5cf6';
+                    c.beginPath();
+                    c.moveTo(x, y - z);
+                    c.lineTo(x + z * 0.4, y);
+                    c.lineTo(x, y + z * 1.3);
+                    c.lineTo(x - z * 0.4, y);
+                    c.closePath();
+                    c.fill();
+                }
+                c.restore();
+                c.strokeStyle = '#a78bfa66';
+                c.lineWidth = 4;
+                c.strokeRect(12, 12, w - 24, h - 24);
+            }
+            function logo(c, x, y, k) {
+                const g = c.createLinearGradient(0, y - 70 * k, 0, y + 30 * k);
+                g.addColorStop(0, '#ffffff');
+                g.addColorStop(0.55, '#d8c8ff');
+                g.addColorStop(1, '#8b5cf6');
+                tx(c, 'MYTHIC', x, y, 110 * k, g, {
+                    glow: '#8b5cf6',
+                    gb: 30,
+                    st: '#2e1065',
+                    sw: 6 * k,
+                });
+                tx(c, 'SHADOWS', x, y + 78 * k, 56 * k, '#e9ddff', {
+                    glow: '#7c3aed',
+                    gb: 20,
+                    st: '#2e1065',
+                    sw: 5 * k,
+                    i: false,
+                });
+            }
+            const pill = (c, x, y, w, h, t, z) => {
+                pn(c, x - w / 2, y - h / 2, w, h, '#a78bfa', '#1a0b3acc');
+                tx(c, t, x, y + 2, z, '#f3ecff', { mw: w - 40 });
+            };
+            function medal(c, x, y, n) {
+                const k = ['#f5c542', '#d1d5db', '#d9902f'][n - 1];
+                c.save();
+                c.shadowColor = k;
+                c.shadowBlur = 20;
+                c.fillStyle = '#1b1033';
+                c.beginPath();
+                c.arc(x, y, 40, 0, 7);
+                c.fill();
+                c.strokeStyle = k;
+                c.lineWidth = 5;
+                c.stroke();
+                c.restore();
+                tx(c, String(n), x, y + 3, 46, k);
+            }
+            function drawRank(c, it, pl, sub) {
+                bg(c, 1344, 896);
+                logo(c, 390, 235, 1.15);
+                const T = {
+                    glow: '#a855f7',
+                    gb: 24,
+                    st: '#3b0f7a',
+                    sw: 6,
+                    mw: 560,
+                };
+                tx(c, 'RANKING', 990, 150, 100, '#efe7ff', T);
+                tx(c, 'INTERNO', 990, 255, 100, '#efe7ff', T);
+                pill(c, 990, 345, 430, 66, pl, 40);
+                tx(c, sub, 990, 402, 22, '#c4b5fd', { i: false, mw: 560 });
+                [
+                    [472, 470, 400, 170, 1],
+                    [100, 520, 340, 150, 2],
+                    [905, 520, 340, 150, 3],
+                ].forEach(([x, y, w, h, n]) => {
+                    const e = it[n - 1];
+                    pn(c, x, y, w, h, e ? rc(e.r) : '#4c3a7a');
+                    medal(c, x + w / 2, y - 8, n);
+                    tx(
+                        c,
+                        e ? e.r.toUpperCase() : '—',
+                        x + w / 2,
+                        y + h * 0.45,
+                        46,
+                        '#f3ecff',
+                        { mw: w - 40 },
+                    );
+                    if (e)
+                        tx(
+                            c,
+                            nf(e.v) + ' PTS',
+                            x + w / 2,
+                            y + h * 0.78,
+                            40,
+                            '#f3ecff',
+                            { mw: w - 40 },
+                        );
+                });
+                [
+                    [3, 115, 700],
+                    [4, 115, 775],
+                    [5, 705, 700],
+                    [6, 705, 775],
+                ].forEach(([i, x, y]) => {
+                    const e = it[i];
+                    pn(c, x, y, 525, 62, e ? rc(e.r) : '#3b2a66');
+                    if (e) {
+                        tx(
+                            c,
+                            i + 1 + '.  ' + e.r.toUpperCase(),
+                            x + 28,
+                            y + 33,
+                            32,
+                            '#f3ecff',
+                            { al: 'left', mw: 340 },
+                        );
+                        tx(
+                            c,
+                            nf(e.v) + ' PTS',
+                            x + 497,
+                            y + 33,
+                            30,
+                            '#f3ecff',
+                            { al: 'right' },
+                        );
+                    }
+                });
+            }
+            function drawKill(c, it, sub, pl) {
+                bg(c, 1148, 1048);
+                logo(c, 285, 170, 1);
+                const T = {
+                    glow: '#a855f7',
+                    gb: 24,
+                    st: '#3b0f7a',
+                    sw: 6,
+                    mw: 560,
+                };
+                tx(c, 'RANKING', 870, 85, 84, '#efe7ff', T);
+                tx(c, 'TOP 15', 870, 185, 130, '#efe7ff', T);
+                tx(c, 'KILLERS', 870, 290, 104, '#b46cff', {
+                    glow: '#a855f7',
+                    gb: 26,
+                    st: '#2e1065',
+                    sw: 6,
+                    mw: 560,
+                });
+                pill(c, 870, 375, 400, 52, pl, 28);
+                const cols = [
+                    [0, 60, '#'],
+                    [62, 175, 'JUGADOR'],
+                    [239, 135, 'ROSTER'],
+                    [376, 70, 'KILLS'],
+                    [448, 92, 'PARTIDAS'],
+                ];
+                [
+                    [28, 0],
+                    [582, 10],
+                ].forEach(([x0, o]) => {
+                    cols.forEach(([dx, w, t]) => {
+                        pn(c, x0 + dx, 430, w - 2, 38, '#6d4fd0', '#1a0b3acc');
+                        tx(c, t, x0 + dx + w / 2 - 1, 450, 15, '#e5dcff', {
+                            i: false,
+                            mw: w - 12,
+                        });
+                    });
+                    it.slice(o, o + (o ? 5 : 10)).forEach((e, i) => {
+                        const y = 480 + i * 52,
+                            k = rc(e.r),
+                            n = o + i + 1;
+                        pn(c, x0, y, 58, 44, k);
+                        tx(
+                            c,
+                            String(n),
+                            x0 + 29,
+                            y + 24,
+                            28,
+                            n < 4 ? '#f5c542' : '#f3ecff',
+                        );
+                        pn(c, x0 + 62, y, 173, 44, k);
+                        tx(
+                            c,
+                            e.j.toUpperCase(),
+                            x0 + 76,
+                            y + 24,
+                            24,
+                            '#f3ecff',
+                            { al: 'left', mw: 150 },
+                        );
+                        pn(c, x0 + 239, y, 133, 44, k, k + '55');
+                        tx(
+                            c,
+                            e.r.toUpperCase(),
+                            x0 + 305,
+                            y + 24,
+                            20,
+                            '#f3ecff',
+                            { mw: 115 },
+                        );
+                        pn(c, x0 + 376, y, 68, 44, '#6d4fd0');
+                        tx(c, String(e.k), x0 + 410, y + 24, 26, '#f3ecff');
+                        pn(c, x0 + 448, y, 90, 44, '#6d4fd0');
+                        tx(c, String(e.pa), x0 + 493, y + 24, 26, '#f3ecff');
+                    });
+                });
+                tx(c, 'MYTHIC SHADOWS', 860, 860, 52, '#b46cff', {
+                    glow: '#a855f7',
+                    gb: 26,
+                    st: '#2e1065',
+                    sw: 5,
+                    mw: 520,
+                });
+                tx(c, 'Dominando la batalla', 860, 925, 34, '#f3ecff', {
+                    i: true,
+                    mw: 520,
+                });
+                tx(c, sub, 40, 1022, 20, '#c4b5fd', { al: 'left', i: false });
+            }
+            /* datos de banners */
+            const bnew = () => {
+                const a = A().R,
+                    l =
+                        a.reduce((m, x) => Math.max(m, x.y * 100 + x.m), 0) ||
+                        S.cfg.y * 100 + S.cfg.m;
+                return {
+                    y: Math.floor(l / 100),
+                    m: l % 100,
+                    t: 'm',
+                    s: 0,
+                    d: '',
+                    h: 0,
+                    tk: 's',
+                    sk: 0,
+                };
+            };
+            const bRows = () => A().R.filter((x) => x.y == BN.y && x.m == BN.m);
+            function rkData(hi) {
+                const m = {};
+                bRows()
+                    .filter(
+                        (x) =>
+                            BN.t == 'm' ||
+                            (BN.t == 's' && x.w == BN.s) ||
+                            (BN.t == 'd' && x.f == BN.d),
+                    )
+                    .forEach((x) => {
+                        const v = hi === '' ? x.pts : x.h ? x.h[hi] : 0;
+                        m[x.r] = (m[x.r] || 0) + v;
+                    });
+                return Object.entries(m)
+                    .map(([r, v]) => ({ r, v }))
+                    .filter((x) => x.v > 0)
+                    .sort((x, y) => y.v - x.v);
+            }
+            function rkMeta(hi) {
+                const mes = MES[BN.m - 1] + ' ' + BN.y,
+                    pt =
+                        BN.t == 'd'
+                            ? lab(BN.d).toUpperCase()
+                            : BN.t == 's'
+                              ? 'SEMANA ' + BN.s
+                              : mes.toUpperCase();
+                return {
+                    pl: hi === '' ? 'TODOS LOS HORARIOS' : hi + 7 + ':00 PM MX',
+                    sub: (BN.t == 'm' ? '' : pt + ' · ') + mes,
+                    slug:
+                        (BN.t == 'd'
+                            ? BN.d
+                            : BN.t == 's'
+                              ? 's' + BN.s
+                              : 'mes-' + BN.m) +
+                        (hi === '' ? '-todos' : '-' + (hi + 7) + 'pm'),
+                };
+            }
+            const kkData = () =>
+                aggP(
+                    A().P.filter(
+                        (x) =>
+                            x.y == BN.y &&
+                            x.m == BN.m &&
+                            (BN.tk == 'm' || x.w == BN.sk),
+                    ),
+                ).slice(0, 15);
+            const kkMeta = () => ({
+                pl: BN.tk == 'm' ? 'MES COMPLETO' : 'SEMANA COMPLETA',
+                sub:
+                    (BN.tk == 'm' ? '' : 'S' + BN.sk + ' · ') +
+                    MES[BN.m - 1] +
+                    ' ' +
+                    BN.y,
+                slug: BN.tk == 'm' ? 'mes-' + BN.m : 's' + BN.sk,
+            });
+            function bannerImage(kind) {
+                return (
+                    localStorage.getItem('ms_banner_' + kind) ||
+                    (kind === 'rank' ? localStorage.getItem('ms_banner') : null)
+                );
+            }
+            function templateCanvas(kind, canvas, imageSrc, drawValues) {
+                if (!imageSrc) return false;
+                canvas.style.display = 'block';
+                const image = new Image();
+                image.onload = () => {
+                    const context = canvas.getContext('2d');
+                    context.clearRect(0, 0, canvas.width, canvas.height);
+                    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+                    drawValues(context, canvas);
+                };
+                image.onerror = () =>
+                    toast('No se pudo abrir la plantilla del banner');
+                image.src = imageSrc;
+                return true;
+            }
+            function drawRankTemplate(context, canvas) {
+                const sx = canvas.width / 1536,
+                    sy = canvas.height / 1024,
+                    scale = Math.min(sx, sy),
+                    rows = rkData(BN.h),
+                    field = (x, y, w, h, label, color, size) => {
+                        x *= sx;
+                        y *= sy;
+                        w *= sx;
+                        h *= sy;
+                        context.save();
+                        context.fillStyle = '#080611';
+                        context.fillRect(x, y, w, h);
+                        context.shadowColor = color;
+                        context.shadowBlur = 11 * scale;
+                        context.strokeStyle = color;
+                        context.globalAlpha = 0.72;
+                        context.lineWidth = 1.5 * scale;
+                        context.strokeRect(
+                            x + scale,
+                            y + scale,
+                            w - 2 * scale,
+                            h - 2 * scale,
+                        );
+                        context.restore();
+                        tx(
+                            context,
+                            label || '—',
+                            x + w / 2,
+                            y + h / 2,
+                            size * scale,
+                            '#f5edff',
+                            {
+                                glow: color,
+                                gb: 12 * scale,
+                                st: '#211238',
+                                sw: 2.5 * scale,
+                                mw: w - 12 * scale,
+                            },
+                        );
+                    },
+                    squad = (place) => rows[place - 1] || { r: '—', v: 0 },
+                    podium = (place, nameBox, scoreBox, size) => {
+                        const item = squad(place),
+                            color = rc(item.r);
+                        field(
+                            ...nameBox,
+                            String(item.r || '—').toUpperCase(),
+                            color,
+                            size,
+                        );
+                        field(
+                            ...scoreBox,
+                            nf(item.v || 0) + ' PTS',
+                            color,
+                            size * 0.88,
+                        );
+                    };
+                const period = rkMeta(BN.h).pl;
+                field(1025, 293, 355, 66, period, '#c084fc', 38);
+                podium(2, [180, 568, 310, 60], [180, 632, 310, 57], 42);
+                podium(1, [595, 540, 390, 68], [595, 615, 390, 67], 47);
+                podium(3, [1057, 568, 330, 60], [1057, 632, 330, 57], 42);
+                [
+                    [4, 218, 741, 320, 55, 535, 741, 160, 55],
+                    [5, 218, 821, 320, 55, 535, 821, 160, 55],
+                    [6, 218, 901, 320, 55, 535, 901, 160, 55],
+                    [7, 878, 750, 335, 55, 1210, 750, 180, 55],
+                    [8, 878, 842, 335, 55, 1210, 842, 180, 55],
+                ].forEach(([place, nx, ny, nw, nh, px, py, pw, ph]) => {
+                    const item = squad(place),
+                        color = rc(item.r);
+                    field(
+                        nx,
+                        ny,
+                        nw,
+                        nh,
+                        String(item.r || '—').toUpperCase(),
+                        color,
+                        32,
+                    );
+                    field(px, py, pw, ph, nf(item.v || 0) + ' PTS', color, 29);
+                });
+            }
+            function drawKillTemplate(context, canvas) {
+                const rows = kkData(),
+                    sx = canvas.width / 1280,
+                    sy = canvas.height / 1197,
+                    scale = Math.min(sx, sy),
+                    cell = (
+                        x,
+                        y,
+                        w,
+                        h,
+                        text,
+                        color,
+                        size,
+                        align = 'center',
+                    ) => {
+                        x *= sx;
+                        y *= sy;
+                        w *= sx;
+                        h *= sy;
+                        context.save();
+                        context.fillStyle = '#070610';
+                        context.fillRect(x, y, w, h);
+                        context.shadowColor = color;
+                        context.shadowBlur = 9 * scale;
+                        context.strokeStyle = color;
+                        context.lineWidth = 2 * scale;
+                        context.strokeRect(
+                            x + scale,
+                            y + scale,
+                            w - 2 * scale,
+                            h - 2 * scale,
+                        );
+                        context.restore();
+                        tx(
+                            context,
+                            text,
+                            align === 'left' ? x + 8 * scale : x + w / 2,
+                            y + h / 2,
+                            size * scale,
+                            '#f5edff',
+                            {
+                                al: align,
+                                glow: color,
+                                gb: 9 * scale,
+                                st: '#211238',
+                                sw: 2 * scale,
+                                mw: w - 14 * scale,
+                            },
+                        );
+                    };
+                const meta = kkMeta();
+                cell(746, 394, 405, 54, meta.pl, '#c084fc', 28);
+                const tables = [
+                    {
+                        offset: 0,
+                        count: 10,
+                        x: 30,
+                        cols: [
+                            [0, 86],
+                            [87, 202],
+                            [290, 146],
+                            [437, 84],
+                            [522, 91],
+                        ],
+                    },
+                    {
+                        offset: 10,
+                        count: 5,
+                        x: 663,
+                        cols: [
+                            [0, 82],
+                            [83, 197],
+                            [281, 146],
+                            [428, 82],
+                            [511, 98],
+                        ],
+                    },
+                ];
+                tables.forEach((table) => {
+                    for (let index = 0; index < table.count; index++) {
+                        const row = rows[table.offset + index],
+                            y = 552 + index * 53;
+                        if (y > 1090) break;
+                        const color = row ? rc(row.r) : '#6d4fd0',
+                            values = row
+                                ? [
+                                      String(table.offset + index + 1),
+                                      row.j.toUpperCase(),
+                                      row.r.toUpperCase(),
+                                      String(row.k),
+                                      String(row.pa),
+                                  ]
+                                : [
+                                      String(table.offset + index + 1),
+                                      '—',
+                                      '—',
+                                      '—',
+                                      '—',
+                                  ];
+                        table.cols.forEach(([x, width], column) => {
+                            const align = column === 1 ? 'left' : 'center';
+                            cell(
+                                table.x + x,
+                                y,
+                                width,
+                                48,
+                                values[column],
+                                color,
+                                column === 1 ? 21 : 23,
+                                align,
+                            );
+                        });
+                    }
+                });
+            }
+            function drawBan() {
+                const er = (i, e) => {
+                        const x = $('#er' + i);
+                        if (x)
+                            x.textContent = e
+                                ? 'No se pudo dibujar la vista previa: ' +
+                                  (e.message || e)
+                                : '';
+                    },
+                    a = $('#cv1'),
+                    b = $('#cv2'),
+                    rankTemplate = bannerImage('rank'),
+                    killerTemplate = bannerImage('killers'),
+                    status = $('#bannerStatus');
+                if (status)
+                    status.textContent =
+                        rankTemplate || killerTemplate
+                            ? 'Plantilla aplicada: los nombres, puntajes y horarios se actualizan con los datos de este navegador.'
+                            : 'Sube una plantilla para actualizar sus campos con los datos capturados aquí.';
+                if (a) {
+                    const used = templateCanvas(
+                        'rank',
+                        a,
+                        rankTemplate,
+                        drawRankTemplate,
+                    );
+                    const image = $('#customBannerRank');
+                    if (image) image.style.display = 'none';
+                    if (!used)
+                        try {
+                            const m = rkMeta(BN.h);
+                            drawRank(
+                                a.getContext('2d'),
+                                rkData(BN.h),
+                                m.pl,
+                                m.sub,
+                            );
+                            er(1);
+                        } catch (e) {
+                            er(1, e);
+                        }
+                }
+                if (b) {
+                    if (killerTemplate) {
+                        b.width = 1280;
+                        b.height = 1197;
+                    }
+                    const used = templateCanvas(
+                        'killers',
+                        b,
+                        killerTemplate,
+                        drawKillTemplate,
+                    );
+                    const image = $('#customBannerKills');
+                    if (image) image.style.display = 'none';
+                    if (!used)
+                        try {
+                            b.width = 1148;
+                            b.height = 1048;
+                            const m = kkMeta();
+                            drawKill(b.getContext('2d'), kkData(), m.sub, m.pl);
+                            er(2);
+                        } catch (e) {
+                            er(2, e);
+                        }
+                }
+                const rankDownload = $('#downloadBannerRank'),
+                    killsDownload = $('#downloadBannerKills');
+                if (rankDownload) rankDownload.hidden = !rankTemplate;
+                if (killsDownload) killsDownload.hidden = !killerTemplate;
+            }
+            function bannerUse(url, kind) {
+                try {
+                    localStorage.setItem('ms_banner_' + kind, url);
+                    if (kind === 'rank') localStorage.removeItem('ms_banner');
+                    drawBan();
+                    toast('Plantilla aplicada; los datos se actualizaron');
+                } catch (e) {
+                    toast('No se pudo guardar la imagen en este navegador');
+                }
+            }
+            function bannerUpload(inp) {
+                const file = inp.files && inp.files[0],
+                    kind = document.getElementById('bannerTarget').value;
+                inp.value = '';
+                if (!file) return;
+                if (!file.type.startsWith('image/'))
+                    return toast('Elige un archivo de imagen');
+                if (file.size > 8 * 1024 * 1024)
+                    return toast('La imagen debe pesar menos de 8 MB');
+                const reader = new FileReader();
+                reader.onload = () => {
+                    try {
+                        localStorage.setItem(
+                            'ms_banner_' + kind,
+                            reader.result,
+                        );
+                        if (kind === 'rank')
+                            localStorage.removeItem('ms_banner');
+                        drawBan();
+                        toast('Imagen aplicada al banner');
+                    } catch (e) {
+                        toast(
+                            'No hay espacio suficiente para guardar la imagen',
+                        );
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+            function bannerDownload(kind) {
+                const canvas = document.getElementById(
+                    kind === 'rank' ? 'cv1' : 'cv2',
+                );
+                if (!canvas)
+                    return toast('No se encontró la vista previa del banner');
+                try {
+                    const a = document.createElement('a');
+                    a.href = canvas.toDataURL('image/png');
+                    a.download =
+                        kind === 'rank'
+                            ? 'mythic-shadows-ranking-interno.png'
+                            : 'mythic-shadows-top-15-killers.png';
+                    document.body.append(a);
+                    a.click();
+                    a.remove();
+                    toast('Banner actualizado descargado');
+                } catch (e) {
+                    toast('No se pudo descargar el banner');
+                }
+            }
+            function bannerClear() {
+                const kind = document.getElementById('bannerTarget').value;
+                localStorage.removeItem('ms_banner_' + kind);
+                if (kind === 'rank') localStorage.removeItem('ms_banner');
+                drawBan();
+                toast('Imagen quitada; se muestra de nuevo el banner generado');
+            }
+            function bset(k, v) {
+                BN[k] = ['t', 'tk', 'd'].includes(k) ? v : v === '' ? '' : +v;
+                if (k == 'y' || k == 'm') {
+                    BN.s = BN.sk = 0;
+                    BN.d = '';
+                }
+                render();
+            }
+            async function dl(k, hi) {
+                const applied = bannerImage(k === 1 ? 'rank' : 'killers');
+                if (applied)
+                    return bannerDownload(k === 1 ? 'rank' : 'killers');
+                const e = document.createElement('canvas'),
+                    c = e.getContext('2d');
+                let n;
+                if (k == 1) {
+                    const m = rkMeta(hi);
+                    e.width = 1344;
+                    e.height = 896;
+                    drawRank(c, rkData(hi), m.pl, m.sub);
+                    n = 'ranking-interno-' + m.slug;
+                } else {
+                    const m = kkMeta();
+                    e.width = 1148;
+                    e.height = 1048;
+                    drawKill(c, kkData(), m.sub, m.pl);
+                    n = 'top15-killers-' + m.slug;
+                }
+                try {
+                    const a = document.createElement('a');
+                    a.download = n + '.png';
+                    a.href = e.toDataURL('image/png');
+                    a.click();
+                    toast('Banner descargado');
+                } catch (x) {
+                    toast('No se pudo descargar el banner');
+                }
+            }
+            async function dl4() {
+                if (bannerImage('rank')) {
+                    bannerDownload('rank');
+                    return toast(
+                        'La plantilla se actualiza con el horario seleccionado.',
+                    );
+                }
+                for (const i of [0, 1, 2, 3]) await dl(1, i);
+            }
+            V.ban = () => {
+                BN = BN || bnew();
+                const a = A().R,
+                    ys = [...new Set(a.map((x) => x.y).concat(BN.y))].sort(),
+                    ms = [
+                        ...new Set(
+                            a
+                                .filter((x) => x.y == BN.y)
+                                .map((x) => x.m)
+                                .concat(BN.m),
+                        ),
+                    ].sort((x, y) => x - y),
+                    rw = bRows(),
+                    ws = [...new Set(rw.map((x) => x.w))].sort((x, y) => x - y),
+                    ds = [...new Set(rw.map((x) => x.f))].sort();
+                if (ws.length && !ws.includes(+BN.s)) BN.s = ws[ws.length - 1];
+                if (ws.length && !ws.includes(+BN.sk))
+                    BN.sk = ws[ws.length - 1];
+                if (ds.length && !ds.includes(BN.d)) BN.d = ds[ds.length - 1];
+                const so = (l, v, f) =>
+                        l
+                            .map(
+                                (x) =>
+                                    `<option value="${x}"${String(x) == String(v) ? ' selected' : ''}>${f ? f(x) : x}`,
+                            )
+                            .join(''),
+                    sh = rw.length && rw.every((x) => !x.h);
+                return `<h2>Banners</h2><section class=un><b>Aplicar mi diseño al banner</b><p class=mu>Elige la plantilla que vas a usar. La app reemplaza sus campos marcados con los nombres y puntos actuales.</p><div class=bar><select id="bannerTarget"><option value="rank">Ranking interno</option><option value="killers">Top 15 killers</option></select><label class=b style="cursor:pointer">⬆ Subir plantilla<input type=file accept="image/*" hidden onchange="bannerUpload(this)"></label><button onclick="bannerUse('/app/referencia-ranking-interno.jpeg','rank')">Aplicar referencia: ranking interno</button><button onclick="bannerUse('/app/referencia-top-15.jpeg','killers')">Aplicar referencia: top 15</button><button onclick="bannerClear()">Quitar del banner elegido</button></div><p id="bannerStatus" class=mu></p></section><div class=bar><b>Generar banner desde datos</b><span class=mu>Conserva los rankings dinámicos y descargas existentes.</span></div><div class=bar><b>Mes</b><select onchange="bset('m',this.value)">${so(ms, BN.m, (x) => MES[x - 1])}</select><select onchange="bset('y',this.value)">${so(ys, BN.y)}</select><span class=mu>Se generan con los datos registrados (capturados y archivados).</span></div>
+<div class=blk><h3>Ranking interno por horario</h3><div class=bar><select onchange="bset('t',this.value)"><option value=d${BN.t == 'd' ? ' selected' : ''}>Día<option value=s${BN.t == 's' ? ' selected' : ''}>Semana<option value=m${BN.t == 'm' ? ' selected' : ''}>Mes</select>${BN.t == 'd' ? `<select onchange="bset('d',this.value)">${so(ds, BN.d, lab)}</select>` : BN.t == 's' ? `<select onchange="bset('s',this.value)">${so(ws, BN.s, (x) => 'Semana ' + x)}</select>` : ''}<select onchange="bset('h',this.value)"><option value=""${BN.h === '' ? ' selected' : ''}>Todos los horarios${HOR.map((h, i) => `<option value=${i}${String(BN.h) == String(i) ? ' selected' : ''}>${h}`).join('')}</select><button class=b onclick="dl(1,BN.h)">⬇ Descargar banner</button><button onclick="dl4()">⬇ Los 4 horarios</button></div>${sh ? '<p class=mu>Este mes se archivó antes de guardar el detalle por horario: solo se puede generar con «Todos los horarios».</p>' : ''}<button id="downloadBannerRank" class=b onclick="bannerDownload('rank')" hidden>⬇ Descargar imagen aplicada</button><canvas id=cv1 width=1344 height=896 style="width:100%;max-width:900px;border-radius:10px;border:1px solid var(--bd)"></canvas><img id="customBannerRank" alt="Imagen aplicada al banner de ranking interno" style="display:none;width:100%;max-width:900px;max-height:700px;object-fit:contain;border-radius:10px;border:1px solid var(--bd)"><p class=mu id=er1></p><h3>Datos del banner</h3>${tb(
+                    ['#', 'Squad', 'Puntos'],
+                    rkData(BN.h).map(
+                        (x, i) =>
+                            `<tr><td>${i + 1}<td><b>${esc(x.r)}</b><td>${nf(x.v)}`,
+                    ),
+                )}</div>
+<div class=blk><h3>Top 15 killers</h3><div class=bar><select onchange="bset('tk',this.value)"><option value=s${BN.tk == 's' ? ' selected' : ''}>Semana<option value=m${BN.tk == 'm' ? ' selected' : ''}>Mes</select>${BN.tk == 's' ? `<select onchange="bset('sk',this.value)">${so(ws, BN.sk, (x) => 'Semana ' + x)}</select>` : ''}<button class=b onclick="dl(2)">⬇ Descargar banner</button></div><button id="downloadBannerKills" class=b onclick="bannerDownload('killers')" hidden>⬇ Descargar imagen aplicada</button><canvas id=cv2 width=1148 height=1048 style="width:100%;max-width:760px;border-radius:10px;border:1px solid var(--bd)"></canvas><img id="customBannerKills" alt="Imagen aplicada al banner Top 15 killers" style="display:none;width:100%;max-width:760px;max-height:700px;object-fit:contain;border-radius:10px;border:1px solid var(--bd)"><p class=mu id=er2></p><h3>Datos del banner</h3>${tb(
+                    ['#', 'Jugador', 'Roster', 'Kills', 'Partidas'],
+                    kkData().map(
+                        (x, i) =>
+                            `<tr><td>${i + 1}<td><b>${esc(x.j)}</b><td>${esc(x.r)}<td>${x.k}<td>${x.pa}`,
+                    ),
+                )}</div>`;
+            };
+            /* ===== Roles ===== */
+            let ROLE = '',
+                ME = null;
+            const canTab = (k) =>
+                ROLE === 'admin'
+                    ? k !== 'me'
+                    : ROLE === 'manager'
+                      ? k !== 'cfg' && k !== 'me'
+                      : ROLE === 'player'
+                        ? k === 'me'
+                        : false;
+            const flm = (k, v) => {
+                FL.me[k] = v;
+                if (k == 'y') FL.me.m = '';
+                if (k == 'y' || k == 'm') FL.me.s = '';
+                render();
+            };
+            V.me = () => {
+                if (!ME || !ME.playerId)
+                    return `<div class=xl><div class=xt>MI DASHBOARD</div><p>Tu usuario todavía no está vinculado a un jugador. Pídele a un administrador que lo vincule.</p></div>`;
+                const F = (FL.me = FL.me || { y: '', m: '', s: '' }),
+                    all = A().P.filter((x) => x.j == ME.playerName),
+                    inY = (x) => !F.y || x.y == F.y,
+                    inM = (x) => inY(x) && (!F.m || x.m == F.m),
+                    rows = all.filter((x) => inM(x) && (!F.s || x.w == F.s)),
+                    ys = [...new Set(all.map((x) => x.y))].sort(),
+                    ms = [...new Set(all.filter(inY).map((x) => x.m))].sort(
+                        (x, y) => x - y,
+                    ),
+                    ws = [...new Set(all.filter(inM).map((x) => x.w))].sort(
+                        (x, y) => x - y,
+                    ),
+                    sum = (l) =>
+                        l.reduce(
+                            (a, x) => (
+                                (a.p += x.pa),
+                                (a.k += x.k),
+                                (a.t += x.t),
+                                (a.pts += x.pts),
+                                a
+                            ),
+                            { p: 0, k: 0, t: 0, pts: 0 },
+                        ),
+                    T = sum(rows),
+                    avg = (o) => (o.p ? (o.k / o.p).toFixed(2) : '–'),
+                    sel = (k, l, t) =>
+                        `<div><small>${t}</small><select onchange="flm('${k}',this.value)">${l}</select></div>`,
+                    kp = (l, v, c) =>
+                        `<div><small>${l}</small><b style="color:${c || 'inherit'}">${v}</b></div>`,
+                    lw = all.reduce((m, x) => Math.max(m, x.y * 100 + x.w), 0),
+                    lm = all.reduce((m, x) => Math.max(m, x.y * 100 + x.m), 0),
+                    fy = +F.y || Math.floor(lm / 100),
+                    fm = +F.m || lm % 100,
+                    fr = (l, o) =>
+                        `<tr><td>${l}<td>${o.p}<td>${o.k}<td>${o.t}<td>${nf(o.pts)}<td>${avg(o)}`,
+                    days = rows
+                        .slice()
+                        .sort((x, y) => (y.f > x.f ? 1 : y.f < x.f ? -1 : 0));
+                let wy = Math.floor(lw / 100) || S.cfg.y,
+                    ww = lw % 100 || 1;
+                const wl = [];
+                for (let i = 0; i < 12; i++) {
+                    wl.unshift([wy, ww]);
+                    ww--;
+                    if (ww < 1) {
+                        wy--;
+                        ww = 52;
+                    }
+                }
+                const ev = wl.map(([y, w]) =>
+                    sum(all.filter((x) => x.y == y && x.w == w)),
+                );
+                return `<div class=xl><div class=xh><div><div class=xt>MI RENDIMIENTO</div><small>${esc(ME.playerName)} · ${esc(ME.name)}</small></div></div>
+<div class=xf>${sel('y', opt(ys, F.y, 'Todos'), 'AÑO')}${sel(
+                    'm',
+                    opt(ms, F.m, 'Todos', (x) => MES[x - 1]),
+                    'MES',
+                )}${sel('s', opt(ws, F.s, 'Todas'), 'SEMANA')}</div>
+<div class=xk>${kp('PARTIDAS', T.p)}${kp('KILLS', T.k, 'var(--or)')}${kp('TOPS', T.t, 'var(--yl)')}${kp('PUNTOS', nf(T.pts), 'var(--bl)')}${kp('PROM. KILLS', avg(T))}</div>
+<h4>▌ FICHA DE RENDIMIENTO</h4>${tb(['Período', 'Partidas', 'Kills', 'TOPS', 'Puntos', 'Prom. kills'], [fr('Sem. ' + (lw % 100) + '/' + Math.floor(lw / 100), sum(all.filter((x) => x.y * 100 + x.w == lw))), fr('Mes: ' + MES[fm - 1] + ' ' + fy, sum(all.filter((x) => x.y == fy && x.m == fm))), fr('Histórico', sum(all))])}
+<h4>▌ MIS PARTIDAS POR DÍA</h4>${tb(
+                    [
+                        'Fecha',
+                        'Squad',
+                        'Partidas',
+                        'Kills',
+                        'TOPS',
+                        'Puntos',
+                        '',
+                    ],
+                    days.map(
+                        (x) =>
+                            `<tr><td>${lab(x.f)}<td>${esc(x.r)}<td>${x.pa}<td>${x.k}<td>${x.t}<td>${nf(x.pts)}<td>${x.ap ? 'Apoyo' : ''}`,
+                    ),
+                )}
+<h4>▌ MI EVOLUCIÓN SEMANAL</h4><div class=cg>${chL(
+                    'Últimas 12 semanas',
+                    wl.map((x) => 'S' + x[1]),
+                    [
+                        { n: 'Kills', c: '#ff7a00', v: ev.map((x) => x.k) },
+                        { n: 'Puntos', c: '#2f9bff', v: ev.map((x) => x.pts) },
+                        { n: 'TOPS', c: '#ffc000', v: ev.map((x) => x.t) },
+                    ],
+                )}</div></div>`;
+            };
+            const TABS = [
+                ['me', 'Mi dashboard'],
+                ['dash', 'Dashboard'],
+                ['ros', 'Rosters'],
+                ['data', 'Hoja de datos'],
+                ['jug', 'Jugadores'],
+                ['cie', 'Cierre de mes'],
+                ['hist', 'Histórico'],
+                ['ban', 'Banners'],
+                ['cfg', 'Configuración'],
+            ];
+            function go(v) {
+                if (!canTab(v)) return;
+                S.v = v;
+                ED = DL = null;
+                CM = 0;
+                render();
+                scrollTo(0, 0);
+            }
+            function render() {
+                if (ROLE && !canTab(S.v))
+                    S.v = ROLE === 'player' ? 'me' : 'dash';
+                $('#nv').innerHTML =
+                    '<b>MYTHIC SHADOWS</b>' +
+                    TABS.filter(([k]) => canTab(k))
+                        .map(
+                            ([k, l]) =>
+                                `<button class="${S.v == k ? 'on' : ''}" onclick="go('${k}')">${l}</button>`,
+                        )
+                        .join('');
+                $('#app').innerHTML = V[S.v]();
+                enh();
+                if (S.v == 'ban') drawBan();
+            }
+            let AC = null;
+            const pos = (i, l) => {
+                const r = i.getBoundingClientRect(),
+                    up = r.bottom + 260 > innerHeight && r.top > 260;
+                l.style.left = r.left + 'px';
+                l.style.minWidth = Math.max(r.width, 200) + 'px';
+                l.style.top = up ? 'auto' : r.bottom + 'px';
+                l.style.bottom = up ? innerHeight - r.top + 'px' : 'auto';
+            };
+            document.addEventListener(
+                'scroll',
+                () => {
+                    if (AC && !AC.l.hidden) pos(AC.i, AC.l);
+                },
+                true,
+            );
+            function enh() {
+                document.querySelectorAll('select').forEach((sel) => {
+                    if (sel.dataset.ss || sel.options.length < 8) return;
+                    sel.dataset.ss = 1;
+                    sel.style.display = 'none';
+                    const w = document.createElement('div'),
+                        i = document.createElement('input'),
+                        l = document.createElement('div');
+                    w.className = 'ssw';
+                    i.className = 'ssi';
+                    i.autocomplete = 'off';
+                    i.placeholder = 'Buscar…';
+                    l.className = 'ssl';
+                    l.hidden = true;
+                    w.append(i, l);
+                    sel.after(w);
+                    const show = () => {
+                            const o = sel.options[sel.selectedIndex];
+                            i.value = o ? o.text : '';
+                        },
+                        build = (q) => {
+                            q = norm(q);
+                            l.innerHTML = '';
+                            let last = null;
+                            [...sel.options].forEach((o, ix) => {
+                                if (q && !norm(o.text).includes(q)) return;
+                                const g =
+                                    o.parentElement.tagName == 'OPTGROUP'
+                                        ? o.parentElement.label
+                                        : '';
+                                if (g !== last) {
+                                    last = g;
+                                    if (g) {
+                                        const h = document.createElement('div');
+                                        h.className = 'ssg';
+                                        h.textContent = g;
+                                        l.append(h);
+                                    }
+                                }
+                                const d = document.createElement('div');
+                                d.className =
+                                    'sso' +
+                                    (ix == sel.selectedIndex ? ' on' : '');
+                                d.textContent = o.text;
+                                d.onmousedown = (e) => {
+                                    e.preventDefault();
+                                    sel.selectedIndex = ix;
+                                    l.hidden = true;
+                                    show();
+                                    sel.dispatchEvent(
+                                        new Event('change', { bubbles: true }),
+                                    );
+                                };
+                                l.append(d);
+                            });
+                            if (!l.firstChild) {
+                                const h = document.createElement('div');
+                                h.className = 'ssg';
+                                h.textContent = 'Sin resultados';
+                                l.append(h);
+                            }
+                        };
+                    show();
+                    i.onfocus = () => {
+                        AC = { i, l };
+                        i.select();
+                        build('');
+                        l.hidden = false;
+                        pos(i, l);
+                    };
+                    i.oninput = () => {
+                        build(i.value);
+                        l.hidden = false;
+                        pos(i, l);
+                    };
+                    i.onblur = () => {
+                        l.hidden = true;
+                        show();
+                    };
+                    i.onkeydown = (e) => {
+                        if (e.key == 'Enter') {
+                            e.preventDefault();
+                            const f = l.querySelector('.sso');
+                            if (f) f.onmousedown(e);
+                        } else if (e.key == 'Escape') i.blur();
+                    };
+                });
+            }
+            async function init() {
+                S = fresh();
+                FL = {
+                    d: { y: S.cfg.y, m: S.cfg.m, s: '', r: '', j: '' },
+                    h: { y: '', m: '', r: '' },
+                    p: '',
+                    me: { y: '', m: '', s: '' },
+                };
+                render();
+                let loaded = false;
+                try {
+                    const r = await api('GET', '/mythic/api/state');
+                    VER = r.version;
+                    ME = r.me;
+                    ROLE = ME.role;
+                    if (!r.empty) {
+                        Object.assign(S, r.state);
+                        H = r.history || { P: [], R: [] };
+                    }
+                    loaded = true;
+                    if (r.empty) {
+                        if (ROLE === 'admin') {
+                            try {
+                                const seed = await api(
+                                    'GET',
+                                    '/mythic/api/seed',
+                                );
+                                SEED = seed.SEED;
+                                IMP = seed.IMP;
+                                S = fresh();
+                                importXL();
+                                S.imp = 1;
+                                sv();
+                            } catch (e) {
+                                LOCK = true;
+                                toast(
+                                    'No se pudo iniciar la base de datos: ' +
+                                        e.message,
+                                );
+                            }
+                        } else {
+                            LOCK = true;
+                            toast(
+                                'Todavía no hay datos. Un administrador debe iniciar la base de datos.',
+                            );
+                        }
+                    }
+                    if (ROLE === 'player') LOCK = true;
+                } catch (e) {
+                    LOCK = true;
+                    toast(
+                        'No se pudieron cargar los datos del servidor: ' +
+                            e.message,
+                    );
+                }
+                let ro = '';
+                try {
+                    ro = localStorage.getItem('ms_ro') || '';
+                } catch (e) {}
+                S.ro = S.R.some((x) => x.id == ro) ? ro : (S.R[0] || {}).id;
+                S.v = ROLE === 'player' ? 'me' : S.v || 'dash';
+                FL.d.y = S.cfg.y;
+                FL.d.m = S.cfg.m;
+                render();
+            }
+            window.addEventListener('message', (event) => {
+                if (event.origin !== location.origin || event.data?.type !== 'mythic:theme') return;
+                document.documentElement.dataset.theme = event.data.dark ? 'dark' : 'light';
+                if (/^#[0-9a-f]{6}$/i.test(event.data.primary || '')) {
+                    document.documentElement.style.setProperty('--ac', event.data.primary);
+                }
+                if (/^#[0-9a-f]{6}$/i.test(event.data.accent || '')) {
+                    document.documentElement.style.setProperty('--ac2', 'color-mix(in srgb, ' + event.data.accent + ' 16%, var(--cd))');
+                    document.documentElement.style.setProperty('--table-header', 'color-mix(in srgb, ' + event.data.accent + ' 16%, var(--cd))');
+                }
+            });
+            init();
+        </script>
+    </body>
+</html>

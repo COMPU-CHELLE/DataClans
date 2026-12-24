@@ -1,0 +1,1961 @@
+{
+ "settings": {
+  "year": 2026,
+  "month": 11,
+  "kill_points": 1.0,
+  "positions": [
+   10,
+   7,
+   4,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "slot_kills": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "rosters": [
+  {
+   "id": "beta",
+   "name": "Beta",
+   "sort": 0
+  },
+  {
+   "id": "sigma",
+   "name": "Sigma",
+   "sort": 1
+  },
+  {
+   "id": "princess",
+   "name": "Princess",
+   "sort": 2
+  },
+  {
+   "id": "tango",
+   "name": "Tango",
+   "sort": 3
+  },
+  {
+   "id": "charlie",
+   "name": "Charlie",
+   "sort": 4
+  },
+  {
+   "id": "delta",
+   "name": "Delta",
+   "sort": 5
+  },
+  {
+   "id": "kappa",
+   "name": "Kappa",
+   "sort": 6
+  },
+  {
+   "id": "xi",
+   "name": "Xi",
+   "sort": 7
+  },
+  {
+   "id": "alpha",
+   "name": "Alpha",
+   "sort": 8
+  },
+  {
+   "id": "whiskey",
+   "name": "Whiskey",
+   "sort": 9
+  },
+  {
+   "id": "queens",
+   "name": "Queens",
+   "sort": 10
+  }
+ ],
+ "players": [
+  {
+   "id": "J001",
+   "name": "WILLIAN",
+   "game_name": "WILLIAN",
+   "roster_id": "delta",
+   "active": true,
+   "sort": 0
+  },
+  {
+   "id": "J002",
+   "name": "ALIRIO",
+   "game_name": "ALIRIO",
+   "roster_id": "delta",
+   "active": true,
+   "sort": 1
+  },
+  {
+   "id": "J003",
+   "name": "HUGO",
+   "game_name": "HUGO",
+   "roster_id": "delta",
+   "active": true,
+   "sort": 2
+  },
+  {
+   "id": "J004",
+   "name": "ANGELO",
+   "game_name": "ANGELO",
+   "roster_id": "delta",
+   "active": true,
+   "sort": 3
+  },
+  {
+   "id": "J005",
+   "name": "VICTOR",
+   "game_name": "VICTOR",
+   "roster_id": "delta",
+   "active": true,
+   "sort": 4
+  },
+  {
+   "id": "J006",
+   "name": "FABIAN",
+   "game_name": "FABIAN",
+   "roster_id": "delta",
+   "active": true,
+   "sort": 5
+  },
+  {
+   "id": "J007",
+   "name": "McGREGOR",
+   "game_name": "McGREGOR",
+   "roster_id": "alpha",
+   "active": true,
+   "sort": 6
+  },
+  {
+   "id": "J008",
+   "name": "BIGOTES",
+   "game_name": "BIGOTES",
+   "roster_id": "beta",
+   "active": true,
+   "sort": 7
+  },
+  {
+   "id": "J009",
+   "name": "MIEL",
+   "game_name": "MIEL",
+   "roster_id": "princess",
+   "active": true,
+   "sort": 8
+  },
+  {
+   "id": "J010",
+   "name": "COTUFITA",
+   "game_name": "COTUFITA",
+   "roster_id": "beta",
+   "active": true,
+   "sort": 9
+  },
+  {
+   "id": "J011",
+   "name": "POLLO",
+   "game_name": "POLLO",
+   "roster_id": "beta",
+   "active": true,
+   "sort": 10
+  },
+  {
+   "id": "J012",
+   "name": "CHAMO",
+   "game_name": "CHAMO",
+   "roster_id": "beta",
+   "active": true,
+   "sort": 11
+  },
+  {
+   "id": "J013",
+   "name": "AARON",
+   "game_name": "AARON",
+   "roster_id": "beta",
+   "active": true,
+   "sort": 12
+  },
+  {
+   "id": "J014",
+   "name": "GOD",
+   "game_name": "GOD",
+   "roster_id": "beta",
+   "active": true,
+   "sort": 13
+  },
+  {
+   "id": "J015",
+   "name": "TAVO",
+   "game_name": "TAVO",
+   "roster_id": "beta",
+   "active": true,
+   "sort": 14
+  },
+  {
+   "id": "J016",
+   "name": "JJ",
+   "game_name": "JJ",
+   "roster_id": "alpha",
+   "active": true,
+   "sort": 15
+  },
+  {
+   "id": "J017",
+   "name": "PRIME/LEONEL",
+   "game_name": "PRIME/LEONEL",
+   "roster_id": "alpha",
+   "active": true,
+   "sort": 16
+  },
+  {
+   "id": "J018",
+   "name": "AKILEZ",
+   "game_name": "AKILEZ",
+   "roster_id": "alpha",
+   "active": true,
+   "sort": 17
+  },
+  {
+   "id": "J019",
+   "name": "KIOKY",
+   "game_name": "KIOKY",
+   "roster_id": "alpha",
+   "active": true,
+   "sort": 18
+  },
+  {
+   "id": "J020",
+   "name": "SANTIAGO",
+   "game_name": "SANTIAGO",
+   "roster_id": "alpha",
+   "active": true,
+   "sort": 19
+  },
+  {
+   "id": "J021",
+   "name": "ADRIAN",
+   "game_name": "ADRIAN",
+   "roster_id": "alpha",
+   "active": true,
+   "sort": 20
+  },
+  {
+   "id": "J022",
+   "name": "NARY",
+   "game_name": "NARY",
+   "roster_id": "sigma",
+   "active": true,
+   "sort": 21
+  },
+  {
+   "id": "J023",
+   "name": "AREX",
+   "game_name": "AREX",
+   "roster_id": "sigma",
+   "active": true,
+   "sort": 22
+  },
+  {
+   "id": "J024",
+   "name": "ALEMAN",
+   "game_name": "ALEMAN",
+   "roster_id": "sigma",
+   "active": true,
+   "sort": 23
+  },
+  {
+   "id": "J025",
+   "name": "LEO",
+   "game_name": "LEO",
+   "roster_id": "sigma",
+   "active": true,
+   "sort": 24
+  },
+  {
+   "id": "J026",
+   "name": "VALKI",
+   "game_name": "VALKI",
+   "roster_id": "princess",
+   "active": true,
+   "sort": 25
+  },
+  {
+   "id": "J027",
+   "name": "KEILY",
+   "game_name": "KEILY",
+   "roster_id": "princess",
+   "active": true,
+   "sort": 26
+  },
+  {
+   "id": "J028",
+   "name": "BEIBY",
+   "game_name": "BEIBY",
+   "roster_id": "princess",
+   "active": true,
+   "sort": 27
+  },
+  {
+   "id": "J029",
+   "name": "KRISTIN",
+   "game_name": "KRISTIN",
+   "roster_id": "princess",
+   "active": true,
+   "sort": 28
+  },
+  {
+   "id": "J030",
+   "name": "ANDREA",
+   "game_name": "ANDREA",
+   "roster_id": "princess",
+   "active": true,
+   "sort": 29
+  },
+  {
+   "id": "J031",
+   "name": "WIDOW",
+   "game_name": "WIDOW",
+   "roster_id": "queens",
+   "active": true,
+   "sort": 30
+  },
+  {
+   "id": "J032",
+   "name": "MAMISHULA",
+   "game_name": "MAMISHULA",
+   "roster_id": "queens",
+   "active": true,
+   "sort": 31
+  },
+  {
+   "id": "J033",
+   "name": "CLAUDIA",
+   "game_name": "CLAUDIA",
+   "roster_id": "queens",
+   "active": true,
+   "sort": 32
+  },
+  {
+   "id": "J034",
+   "name": "GHYMEL",
+   "game_name": "GHYMEL",
+   "roster_id": "queens",
+   "active": true,
+   "sort": 33
+  },
+  {
+   "id": "J035",
+   "name": "REYSCHEL",
+   "game_name": "REYSCHEL",
+   "roster_id": "whiskey",
+   "active": true,
+   "sort": 34
+  },
+  {
+   "id": "J036",
+   "name": "MANIAK",
+   "game_name": "MANIAK",
+   "roster_id": "xi",
+   "active": true,
+   "sort": 35
+  },
+  {
+   "id": "J037",
+   "name": "JOSE",
+   "game_name": "JOSE",
+   "roster_id": "delta",
+   "active": true,
+   "sort": 36
+  },
+  {
+   "id": "J038",
+   "name": "T-MAC",
+   "game_name": "T-MAC",
+   "roster_id": "whiskey",
+   "active": true,
+   "sort": 37
+  },
+  {
+   "id": "J039",
+   "name": "DAVID/TOTONIX",
+   "game_name": "DAVID/TOTONIX",
+   "roster_id": "whiskey",
+   "active": true,
+   "sort": 38
+  },
+  {
+   "id": "J040",
+   "name": "RECC",
+   "game_name": "RECC",
+   "roster_id": "whiskey",
+   "active": true,
+   "sort": 39
+  },
+  {
+   "id": "J041",
+   "name": "LUCHO",
+   "game_name": "LUCHO",
+   "roster_id": "whiskey",
+   "active": true,
+   "sort": 40
+  },
+  {
+   "id": "J042",
+   "name": "MAKOTO",
+   "game_name": "MAKOTO",
+   "roster_id": "xi",
+   "active": true,
+   "sort": 41
+  },
+  {
+   "id": "J043",
+   "name": "RODOLFO",
+   "game_name": "RODOLFO",
+   "roster_id": "alpha",
+   "active": true,
+   "sort": 42
+  },
+  {
+   "id": "J044",
+   "name": "DIEGUITO",
+   "game_name": "DIEGUITO",
+   "roster_id": "xi",
+   "active": true,
+   "sort": 43
+  },
+  {
+   "id": "J045",
+   "name": "CARLOS",
+   "game_name": "CARLOS",
+   "roster_id": "whiskey",
+   "active": true,
+   "sort": 44
+  },
+  {
+   "id": "J046",
+   "name": "JAVI",
+   "game_name": "JAVI",
+   "roster_id": "whiskey",
+   "active": true,
+   "sort": 45
+  },
+  {
+   "id": "J047",
+   "name": "SNAYDER",
+   "game_name": "SNAYDER",
+   "roster_id": "whiskey",
+   "active": true,
+   "sort": 46
+  },
+  {
+   "id": "J048",
+   "name": "DARK",
+   "game_name": "DARK",
+   "roster_id": "whiskey",
+   "active": true,
+   "sort": 47
+  },
+  {
+   "id": "J049",
+   "name": "ASCENSIO",
+   "game_name": "ASCENSIO",
+   "roster_id": "whiskey",
+   "active": true,
+   "sort": 48
+  },
+  {
+   "id": "J050",
+   "name": "ALKEDA",
+   "game_name": "ALKEDA",
+   "roster_id": "kappa",
+   "active": true,
+   "sort": 49
+  },
+  {
+   "id": "J051",
+   "name": "JOSEPH",
+   "game_name": "JOSEPH",
+   "roster_id": "kappa",
+   "active": true,
+   "sort": 50
+  },
+  {
+   "id": "J052",
+   "name": "KAPI",
+   "game_name": "KAPI",
+   "roster_id": "kappa",
+   "active": true,
+   "sort": 51
+  },
+  {
+   "id": "J053",
+   "name": "TROYA",
+   "game_name": "TROYA",
+   "roster_id": "kappa",
+   "active": true,
+   "sort": 52
+  },
+  {
+   "id": "J054",
+   "name": "MYNOR",
+   "game_name": "MYNOR",
+   "roster_id": "xi",
+   "active": true,
+   "sort": 53
+  },
+  {
+   "id": "J055",
+   "name": "AXAEL",
+   "game_name": "AXAEL",
+   "roster_id": "xi",
+   "active": true,
+   "sort": 54
+  },
+  {
+   "id": "J056",
+   "name": "ALEJANDRO/ZORRO",
+   "game_name": "ALEJANDRO/ZORRO",
+   "roster_id": "charlie",
+   "active": true,
+   "sort": 55
+  },
+  {
+   "id": "J057",
+   "name": "DANO",
+   "game_name": "DANO",
+   "roster_id": "xi",
+   "active": true,
+   "sort": 56
+  },
+  {
+   "id": "J058",
+   "name": "YOSMAR",
+   "game_name": "YOSMAR",
+   "roster_id": "whiskey",
+   "active": true,
+   "sort": 57
+  },
+  {
+   "id": "J059",
+   "name": "MATHIAS",
+   "game_name": "MATHIAS",
+   "roster_id": "whiskey",
+   "active": true,
+   "sort": 58
+  },
+  {
+   "id": "J060",
+   "name": "LUZ",
+   "game_name": "LUZ",
+   "roster_id": "princess",
+   "active": true,
+   "sort": 59
+  },
+  {
+   "id": "J061",
+   "name": "FRAN",
+   "game_name": "FRAN",
+   "roster_id": "alpha",
+   "active": true,
+   "sort": 60
+  },
+  {
+   "id": "J062",
+   "name": "LUIS",
+   "game_name": "LUIS",
+   "roster_id": "xi",
+   "active": true,
+   "sort": 61
+  },
+  {
+   "id": "J063",
+   "name": "SANCHEZ",
+   "game_name": "SANCHEZ",
+   "roster_id": "xi",
+   "active": true,
+   "sort": 62
+  },
+  {
+   "id": "J064",
+   "name": "DANIEL/PRIME",
+   "game_name": "DANIEL/PRIME",
+   "roster_id": "xi",
+   "active": true,
+   "sort": 63
+  },
+  {
+   "id": "J065",
+   "name": "ZAVALA",
+   "game_name": "ZAVALA",
+   "roster_id": "xi",
+   "active": true,
+   "sort": 64
+  }
+ ],
+ "days": [
+  {
+   "roster_id": "princess",
+   "date": "2026-11-02",
+   "support": [],
+   "slots": {
+    "7S1": {
+     "p": 14,
+     "k": {
+      "J027": 0,
+      "J028": 0,
+      "J029": 0,
+      "J030": 0
+     }
+    },
+    "7S2": {
+     "p": 9,
+     "k": {
+      "J027": 3,
+      "J028": 3,
+      "J029": 3,
+      "J030": 1
+     }
+    },
+    "8S2": {
+     "p": 4,
+     "k": {
+      "J026": 6,
+      "J027": 2,
+      "J028": 4,
+      "J029": 1
+     }
+    },
+    "9S1": {
+     "p": 15,
+     "k": {
+      "J026": 4,
+      "J027": 3,
+      "J028": 3,
+      "J030": 2
+     }
+    },
+    "9S2": {
+     "p": 2,
+     "k": {
+      "J026": 3,
+      "J027": 3,
+      "J028": 5,
+      "J030": 2
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "princess",
+   "date": "2026-11-03",
+   "support": [],
+   "slots": {
+    "7S1": {
+     "p": 3,
+     "k": {
+      "J026": 2,
+      "J027": 3,
+      "J028": 0,
+      "J030": 1
+     }
+    },
+    "7S2": {
+     "p": 2,
+     "k": {
+      "J026": 4,
+      "J027": 2,
+      "J028": 0,
+      "J030": 2
+     }
+    },
+    "8S1": {
+     "p": 4,
+     "k": {
+      "J026": 5,
+      "J027": 4,
+      "J028": 4,
+      "J030": 4
+     }
+    },
+    "8S2": {
+     "p": 16,
+     "k": {
+      "J026": 4,
+      "J027": 2,
+      "J028": 3,
+      "J030": 5
+     }
+    },
+    "9S1": {
+     "p": 15,
+     "k": {
+      "J026": 1
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "princess",
+   "date": "2026-11-04",
+   "support": [],
+   "slots": {
+    "7S1": {
+     "p": 9,
+     "k": {
+      "J026": 1,
+      "J028": 5,
+      "J029": 4,
+      "J030": 4
+     }
+    },
+    "7S2": {
+     "p": 9,
+     "k": {
+      "J026": 4,
+      "J028": 2,
+      "J029": 0,
+      "J030": 2
+     }
+    },
+    "8S1": {
+     "p": 6,
+     "k": {
+      "J026": 3,
+      "J028": 0,
+      "J029": 2,
+      "J030": 3
+     }
+    },
+    "8S2": {
+     "p": 4,
+     "k": {
+      "J026": 3,
+      "J028": 4,
+      "J029": 3,
+      "J030": 5
+     }
+    },
+    "9S1": {
+     "p": 15,
+     "k": {
+      "J026": 2,
+      "J027": 9,
+      "J029": 4,
+      "J030": 1
+     }
+    },
+    "9S2": {
+     "p": 2,
+     "k": {
+      "J026": 3,
+      "J027": 8,
+      "J029": 3,
+      "J030": 5
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "princess",
+   "date": "2026-11-05",
+   "support": [],
+   "slots": {
+    "7S1": {
+     "p": 25,
+     "k": {}
+    },
+    "7S2": {
+     "p": 6,
+     "k": {
+      "J026": 3,
+      "J027": 4,
+      "J029": 2,
+      "J030": 3
+     }
+    },
+    "9S1": {
+     "p": 10,
+     "k": {
+      "J027": 5,
+      "J028": 4,
+      "J029": 3,
+      "J030": 5
+     }
+    },
+    "9S2": {
+     "p": 3,
+     "k": {
+      "J027": 3,
+      "J028": 3,
+      "J029": 3,
+      "J030": 2
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "alpha",
+   "date": "2026-11-09",
+   "support": [],
+   "slots": {
+    "7S1": {
+     "p": 5,
+     "k": {
+      "J007": 11,
+      "J016": 11,
+      "J021": 10,
+      "J061": 10
+     }
+    },
+    "7S2": {
+     "p": 10,
+     "k": {
+      "J007": 8,
+      "J016": 11,
+      "J061": 1
+     }
+    },
+    "8S1": {
+     "p": 3,
+     "k": {
+      "J007": 9,
+      "J016": 8,
+      "J018": 12,
+      "J061": 6
+     }
+    },
+    "8S2": {
+     "p": 6,
+     "k": {
+      "J007": 7,
+      "J016": 14,
+      "J018": 10,
+      "J061": 4
+     }
+    },
+    "9S1": {
+     "p": 25,
+     "k": {}
+    },
+    "9S2": {
+     "p": 25,
+     "k": {}
+    }
+   }
+  },
+  {
+   "roster_id": "beta",
+   "date": "2026-11-09",
+   "support": [],
+   "slots": {
+    "7S1": {
+     "p": 4,
+     "k": {
+      "J008": 17,
+      "J010": 17,
+      "J011": 9,
+      "J012": 4
+     }
+    },
+    "7S2": {
+     "p": 4,
+     "k": {
+      "J008": 4,
+      "J010": 14,
+      "J011": 10,
+      "J012": 6
+     }
+    },
+    "9S1": {
+     "p": 3,
+     "k": {
+      "J008": 8,
+      "J010": 4,
+      "J011": 6,
+      "J012": 4
+     }
+    },
+    "9S2": {
+     "p": 8,
+     "k": {
+      "J008": 6,
+      "J010": 7,
+      "J011": 5,
+      "J012": 5
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "delta",
+   "date": "2026-11-09",
+   "support": [],
+   "slots": {
+    "7S1": {
+     "p": 18,
+     "k": {
+      "J002": 2,
+      "J003": 4
+     }
+    },
+    "7S2": {
+     "p": 9,
+     "k": {
+      "J001": 4,
+      "J002": 5,
+      "J003": 4,
+      "J006": 4
+     }
+    },
+    "8S1": {
+     "p": 10,
+     "k": {
+      "J001": 2,
+      "J002": 8,
+      "J004": 5,
+      "J006": 2
+     }
+    },
+    "8S2": {
+     "p": 2,
+     "k": {
+      "J001": 6,
+      "J002": 3,
+      "J004": 3,
+      "J006": 6
+     }
+    },
+    "9S1": {
+     "p": 6,
+     "k": {
+      "J003": 7,
+      "J004": 4,
+      "J005": 4,
+      "J006": 4
+     }
+    },
+    "9S2": {
+     "p": 21,
+     "k": {
+      "J006": 1
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "kappa",
+   "date": "2026-11-09",
+   "support": [],
+   "slots": {
+    "7S1": {
+     "p": 7,
+     "k": {
+      "J050": 15,
+      "J051": 10,
+      "J052": 3,
+      "J053": 8
+     }
+    },
+    "7S2": {
+     "p": 19,
+     "k": {
+      "J050": 3,
+      "J051": 5,
+      "J052": 3,
+      "J053": 4
+     }
+    },
+    "8S1": {
+     "p": 15,
+     "k": {
+      "J050": 2,
+      "J051": 7,
+      "J052": 2,
+      "J053": 9
+     }
+    },
+    "8S2": {
+     "p": 19,
+     "k": {
+      "J050": 3,
+      "J051": 5,
+      "J052": 3,
+      "J053": 7
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "sigma",
+   "date": "2026-11-09",
+   "support": [],
+   "slots": {
+    "7S1": {
+     "p": 11,
+     "k": {
+      "J022": 3,
+      "J023": 3,
+      "J024": 3,
+      "J025": 3
+     }
+    },
+    "7S2": {
+     "p": 15,
+     "k": {
+      "J022": 1,
+      "J023": 4,
+      "J024": 3,
+      "J025": 6
+     }
+    },
+    "8S1": {
+     "p": 12,
+     "k": {
+      "J022": 6,
+      "J023": 11,
+      "J024": 7,
+      "J025": 12
+     }
+    },
+    "8S2": {
+     "p": 18,
+     "k": {
+      "J022": 9,
+      "J023": 2,
+      "J025": 8
+     }
+    },
+    "9S1": {
+     "p": 20,
+     "k": {
+      "J022": 3,
+      "J023": 5,
+      "J024": 4,
+      "J025": 6
+     }
+    },
+    "9S2": {
+     "p": 14,
+     "k": {
+      "J022": 9,
+      "J023": 8,
+      "J024": 5,
+      "J025": 11
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "xi",
+   "date": "2026-11-09",
+   "support": [
+    "J018",
+    "J052"
+   ],
+   "slots": {
+    "7S1": {
+     "p": 8,
+     "k": {
+      "J055": 8,
+      "J063": 5,
+      "J064": 3,
+      "J018": 12
+     }
+    },
+    "7S2": {
+     "p": 9,
+     "k": {
+      "J055": 3,
+      "J063": 4,
+      "J064": 1,
+      "J018": 10
+     }
+    },
+    "8S1": {
+     "p": 9,
+     "k": {
+      "J036": 6,
+      "J054": 2,
+      "J063": 4,
+      "J065": 5
+     }
+    },
+    "8S2": {
+     "p": 19,
+     "k": {
+      "J036": 3,
+      "J054": 2,
+      "J063": 1,
+      "J065": 4
+     }
+    },
+    "9S1": {
+     "p": 2,
+     "k": {
+      "J064": 9,
+      "J065": 2,
+      "J018": 10,
+      "J052": 1
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "alpha",
+   "date": "2026-11-10",
+   "support": [
+    "J062"
+   ],
+   "slots": {
+    "7S1": {
+     "p": 25,
+     "k": {}
+    },
+    "7S2": {
+     "p": 9,
+     "k": {
+      "J021": 9,
+      "J043": 14,
+      "J062": 3
+     }
+    },
+    "8S1": {
+     "p": 9,
+     "k": {
+      "J016": 5,
+      "J021": 7,
+      "J043": 14,
+      "J062": 1
+     }
+    },
+    "8S2": {
+     "p": 10,
+     "k": {
+      "J016": 18,
+      "J021": 6,
+      "J043": 14,
+      "J062": 4
+     }
+    },
+    "9S1": {
+     "p": 8,
+     "k": {
+      "J016": 7,
+      "J021": 4,
+      "J043": 10,
+      "J061": 7
+     }
+    },
+    "9S2": {
+     "p": 25,
+     "k": {}
+    }
+   }
+  },
+  {
+   "roster_id": "beta",
+   "date": "2026-11-10",
+   "support": [],
+   "slots": {
+    "7S1": {
+     "p": 6,
+     "k": {
+      "J008": 6,
+      "J010": 16,
+      "J011": 9,
+      "J012": 8
+     }
+    },
+    "8S2": {
+     "p": 25,
+     "k": {
+      "J008": 12,
+      "J010": 15,
+      "J011": 6,
+      "J012": 6
+     }
+    },
+    "9S1": {
+     "p": 4,
+     "k": {
+      "J008": 9,
+      "J010": 12,
+      "J012": 7,
+      "J014": 1
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "delta",
+   "date": "2026-11-10",
+   "support": [],
+   "slots": {
+    "7S1": {
+     "p": 12,
+     "k": {
+      "J001": 1,
+      "J002": 8,
+      "J003": 1,
+      "J006": 1
+     }
+    },
+    "7S2": {
+     "p": 5,
+     "k": {
+      "J001": 0,
+      "J002": 5,
+      "J003": 0,
+      "J006": 1
+     }
+    },
+    "8S1": {
+     "p": 9,
+     "k": {
+      "J001": 2,
+      "J002": 7,
+      "J003": 6,
+      "J006": 2
+     }
+    },
+    "8S2": {
+     "p": 4,
+     "k": {
+      "J001": 4,
+      "J002": 5,
+      "J003": 5,
+      "J006": 4
+     }
+    },
+    "9S1": {
+     "p": 3,
+     "k": {
+      "J002": 7,
+      "J003": 7,
+      "J005": 1,
+      "J006": 3
+     }
+    },
+    "9S2": {
+     "p": 8,
+     "k": {
+      "J002": 12,
+      "J003": 3,
+      "J005": 1,
+      "J006": 3
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "kappa",
+   "date": "2026-11-10",
+   "support": [
+    "J007",
+    "J034"
+   ],
+   "slots": {
+    "7S1": {
+     "p": 7,
+     "k": {
+      "J050": 6,
+      "J053": 6,
+      "J007": 5,
+      "J034": 7
+     }
+    },
+    "7S2": {
+     "p": 5,
+     "k": {
+      "J050": 11,
+      "J053": 8,
+      "J007": 6,
+      "J034": 1
+     }
+    },
+    "8S1": {
+     "p": 10,
+     "k": {
+      "J050": 7,
+      "J053": 4,
+      "J007": 6
+     }
+    },
+    "8S2": {
+     "p": 8,
+     "k": {
+      "J050": 9,
+      "J051": 6,
+      "J053": 15,
+      "J007": 8
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "sigma",
+   "date": "2026-11-10",
+   "support": [],
+   "slots": {
+    "7S1": {
+     "p": 2,
+     "k": {
+      "J022": 3,
+      "J023": 8,
+      "J024": 3,
+      "J025": 9
+     }
+    },
+    "7S2": {
+     "p": 3,
+     "k": {
+      "J022": 13,
+      "J023": 9,
+      "J024": 12,
+      "J025": 5
+     }
+    },
+    "8S1": {
+     "p": 11,
+     "k": {
+      "J022": 4,
+      "J023": 7,
+      "J024": 5,
+      "J025": 2
+     }
+    },
+    "9S1": {
+     "p": 17,
+     "k": {
+      "J022": 5,
+      "J023": 2,
+      "J024": 2,
+      "J025": 4
+     }
+    },
+    "9S2": {
+     "p": 14,
+     "k": {
+      "J022": 3,
+      "J023": 8,
+      "J024": 1,
+      "J025": 4
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "whiskey",
+   "date": "2026-11-10",
+   "support": [],
+   "slots": {
+    "9S1": {
+     "p": 5,
+     "k": {
+      "J038": 10,
+      "J041": 9,
+      "J048": 6,
+      "J049": 1
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "xi",
+   "date": "2026-11-10",
+   "support": [
+    "J014"
+   ],
+   "slots": {
+    "7S1": {
+     "p": 20,
+     "k": {
+      "J036": 2,
+      "J054": 3,
+      "J055": 1,
+      "J063": 3
+     }
+    },
+    "7S2": {
+     "p": 17,
+     "k": {
+      "J036": 4,
+      "J054": 5,
+      "J055": 2,
+      "J063": 3
+     }
+    },
+    "8S1": {
+     "p": 18,
+     "k": {
+      "J036": 1,
+      "J055": 1,
+      "J063": 1,
+      "J065": 3
+     }
+    },
+    "8S2": {
+     "p": 6,
+     "k": {
+      "J036": 5,
+      "J055": 8,
+      "J063": 7,
+      "J065": 4
+     }
+    },
+    "9S2": {
+     "p": 12,
+     "k": {
+      "J054": 4,
+      "J062": 4,
+      "J065": 6,
+      "J014": 6
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "alpha",
+   "date": "2026-11-11",
+   "support": [],
+   "slots": {
+    "7S1": {
+     "p": 25,
+     "k": {}
+    },
+    "7S2": {
+     "p": 25,
+     "k": {}
+    },
+    "8S1": {
+     "p": 6,
+     "k": {
+      "J007": 6,
+      "J016": 3,
+      "J021": 3,
+      "J061": 1
+     }
+    },
+    "8S2": {
+     "p": 25,
+     "k": {}
+    },
+    "9S1": {
+     "p": 25,
+     "k": {}
+    },
+    "9S2": {
+     "p": 25,
+     "k": {}
+    }
+   }
+  },
+  {
+   "roster_id": "beta",
+   "date": "2026-11-11",
+   "support": [],
+   "slots": {
+    "7S2": {
+     "p": 4,
+     "k": {
+      "J008": 10,
+      "J010": 15,
+      "J011": 16,
+      "J012": 12
+     }
+    },
+    "8S1": {
+     "p": 3,
+     "k": {
+      "J008": 11,
+      "J010": 14,
+      "J011": 14,
+      "J012": 11
+     }
+    },
+    "9S2": {
+     "p": 10,
+     "k": {
+      "J008": 3,
+      "J010": 3,
+      "J011": 3,
+      "J012": 3
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "delta",
+   "date": "2026-11-11",
+   "support": [],
+   "slots": {
+    "7S1": {
+     "p": 4,
+     "k": {
+      "J001": 2,
+      "J002": 7,
+      "J003": 1,
+      "J006": 2
+     }
+    },
+    "7S2": {
+     "p": 8,
+     "k": {
+      "J001": 3,
+      "J002": 6,
+      "J003": 3,
+      "J006": 3
+     }
+    },
+    "8S1": {
+     "p": 10,
+     "k": {
+      "J001": 4,
+      "J003": 3,
+      "J004": 2,
+      "J006": 2
+     }
+    },
+    "8S2": {
+     "p": 10,
+     "k": {
+      "J001": 0,
+      "J003": 0,
+      "J004": 1,
+      "J006": 0
+     }
+    },
+    "9S1": {
+     "p": 18,
+     "k": {
+      "J002": 0,
+      "J003": 3,
+      "J005": 0,
+      "J006": 1
+     }
+    },
+    "9S2": {
+     "p": 19,
+     "k": {
+      "J002": 5,
+      "J003": 4,
+      "J005": 1,
+      "J006": 2
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "sigma",
+   "date": "2026-11-11",
+   "support": [
+    "J014"
+   ],
+   "slots": {
+    "7S1": {
+     "p": 3,
+     "k": {
+      "J022": 8,
+      "J023": 2,
+      "J024": 5,
+      "J025": 2
+     }
+    },
+    "8S1": {
+     "p": 7,
+     "k": {
+      "J022": 14,
+      "J023": 6,
+      "J024": 7,
+      "J025": 8
+     }
+    },
+    "8S2": {
+     "p": 19,
+     "k": {
+      "J022": 7,
+      "J023": 5,
+      "J024": 3,
+      "J025": 3
+     }
+    },
+    "9S1": {
+     "p": 6,
+     "k": {
+      "J022": 7,
+      "J023": 4,
+      "J014": 4
+     }
+    },
+    "9S2": {
+     "p": 18,
+     "k": {
+      "J022": 5,
+      "J023": 3,
+      "J025": 5,
+      "J014": 5
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "whiskey",
+   "date": "2026-11-11",
+   "support": [],
+   "slots": {
+    "8S1": {
+     "p": 6,
+     "k": {
+      "J041": 6,
+      "J046": 1,
+      "J049": 4,
+      "J059": 3
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "xi",
+   "date": "2026-11-11",
+   "support": [],
+   "slots": {
+    "7S1": {
+     "p": 19,
+     "k": {
+      "J036": 5,
+      "J054": 3,
+      "J055": 6,
+      "J063": 6
+     }
+    },
+    "7S2": {
+     "p": 16,
+     "k": {
+      "J036": 3,
+      "J054": 3,
+      "J055": 5,
+      "J063": 2
+     }
+    },
+    "8S1": {
+     "p": 15,
+     "k": {
+      "J054": 1,
+      "J055": 1,
+      "J063": 2
+     }
+    },
+    "8S2": {
+     "p": 7,
+     "k": {
+      "J055": 2,
+      "J063": 4,
+      "J065": 3
+     }
+    },
+    "9S1": {
+     "p": 18,
+     "k": {
+      "J055": 4,
+      "J062": 1
+     }
+    },
+    "9S2": {
+     "p": 6,
+     "k": {
+      "J042": 5,
+      "J055": 4,
+      "J063": 2
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "alpha",
+   "date": "2026-11-12",
+   "support": [],
+   "slots": {
+    "7S1": {
+     "p": 21,
+     "k": {
+      "J007": 5,
+      "J021": 2
+     }
+    },
+    "7S2": {
+     "p": 22,
+     "k": {
+      "J016": 1,
+      "J021": 1,
+      "J061": 1
+     }
+    },
+    "8S1": {
+     "p": 1,
+     "k": {
+      "J007": 4,
+      "J016": 12,
+      "J061": 5
+     }
+    },
+    "8S2": {
+     "p": 8,
+     "k": {
+      "J007": 8,
+      "J016": 6,
+      "J021": 5,
+      "J061": 3
+     }
+    },
+    "9S1": {
+     "p": 25,
+     "k": {}
+    },
+    "9S2": {
+     "p": 25,
+     "k": {}
+    }
+   }
+  },
+  {
+   "roster_id": "beta",
+   "date": "2026-11-12",
+   "support": [],
+   "slots": {
+    "7S1": {
+     "p": 3,
+     "k": {
+      "J010": 7,
+      "J011": 10,
+      "J012": 7,
+      "J015": 11
+     }
+    },
+    "7S2": {
+     "p": 25,
+     "k": {
+      "J010": 7,
+      "J011": 8,
+      "J012": 6,
+      "J015": 6
+     }
+    },
+    "8S1": {
+     "p": 2,
+     "k": {
+      "J008": 4,
+      "J010": 15,
+      "J012": 7,
+      "J015": 5
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "delta",
+   "date": "2026-11-12",
+   "support": [
+    "J009"
+   ],
+   "slots": {
+    "7S1": {
+     "p": 6,
+     "k": {
+      "J002": 6,
+      "J004": 12,
+      "J006": 5,
+      "J009": 3
+     }
+    },
+    "7S2": {
+     "p": 14,
+     "k": {
+      "J002": 0,
+      "J004": 2,
+      "J006": 0,
+      "J009": 1
+     }
+    },
+    "8S1": {
+     "p": 18,
+     "k": {
+      "J002": 5,
+      "J003": 6,
+      "J004": 3,
+      "J006": 2
+     }
+    },
+    "8S2": {
+     "p": 13,
+     "k": {
+      "J001": 2,
+      "J002": 4,
+      "J003": 7,
+      "J006": 10
+     }
+    },
+    "9S1": {
+     "p": 15,
+     "k": {
+      "J002": 4,
+      "J003": 5,
+      "J005": 0,
+      "J006": 5
+     }
+    },
+    "9S2": {
+     "p": 16,
+     "k": {
+      "J002": 3,
+      "J003": 0,
+      "J005": 1,
+      "J006": 2
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "sigma",
+   "date": "2026-11-12",
+   "support": [
+    "J026"
+   ],
+   "slots": {
+    "7S1": {
+     "p": 3,
+     "k": {
+      "J022": 3,
+      "J023": 5,
+      "J024": 6,
+      "J025": 5
+     }
+    },
+    "7S2": {
+     "p": 15,
+     "k": {
+      "J022": 7,
+      "J023": 6,
+      "J024": 4,
+      "J025": 2
+     }
+    },
+    "8S1": {
+     "p": 15,
+     "k": {
+      "J022": 3,
+      "J023": 6,
+      "J024": 7,
+      "J025": 3
+     }
+    },
+    "8S2": {
+     "p": 3,
+     "k": {
+      "J022": 9,
+      "J023": 7,
+      "J024": 9,
+      "J025": 11
+     }
+    },
+    "9S1": {
+     "p": 18,
+     "k": {
+      "J022": 4,
+      "J023": 2,
+      "J025": 6
+     }
+    },
+    "9S2": {
+     "p": 4,
+     "k": {
+      "J022": 2,
+      "J023": 5,
+      "J025": 8,
+      "J026": 4
+     }
+    }
+   }
+  },
+  {
+   "roster_id": "xi",
+   "date": "2026-11-12",
+   "support": [
+    "J014"
+   ],
+   "slots": {
+    "7S1": {
+     "p": 16,
+     "k": {
+      "J036": 2,
+      "J055": 4,
+      "J063": 5
+     }
+    },
+    "7S2": {
+     "p": 20,
+     "k": {
+      "J036": 4,
+      "J055": 5,
+      "J062": 2,
+      "J063": 7
+     }
+    },
+    "8S1": {
+     "p": 3,
+     "k": {
+      "J055": 7,
+      "J062": 4,
+      "J063": 1,
+      "J065": 7
+     }
+    },
+    "8S2": {
+     "p": 18,
+     "k": {
+      "J055": 2,
+      "J062": 4,
+      "J063": 2,
+      "J065": 1
+     }
+    },
+    "9S2": {
+     "p": 12,
+     "k": {
+      "J054": 4,
+      "J062": 4,
+      "J065": 6,
+      "J014": 6
+     }
+    }
+   }
+  }
+ ]
+}
