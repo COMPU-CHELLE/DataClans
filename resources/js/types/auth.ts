@@ -6,6 +6,7 @@ export type User = {
     email_verified_at: string | null;
     role?: 'admin' | 'manager' | 'player' | null;
     player_id?: string | null;
+    can_view_captures?: boolean;
     two_factor_enabled?: boolean;
     created_at: string;
     updated_at: string;

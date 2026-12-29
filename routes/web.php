@@ -7,6 +7,7 @@ use App\Http\Controllers\PlayerNetworksController;
 use App\Http\Controllers\PlayerScheduleController;
 use App\Http\Controllers\MyNetworksController;
 use App\Http\Controllers\AdminBrandingController;
+use App\Http\Controllers\CaptureLibraryController;
 use App\Http\Controllers\Mythic\InitializeMythicStateController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,12 +17,21 @@ Route::post('/invite/{token}', [InvitationRegistrationController::class, 'store'
 Route::get('/asistencia/{token}', [PlayerScheduleController::class, 'publicVote'])->name('attendance.vote.show');
 Route::post('/asistencia/{token}', [PlayerScheduleController::class, 'submitPublicVote'])->middleware('throttle:30,1')->name('attendance.vote.submit');
 
-Route::middleware(['auth', 'active'])->group(function (): void {
+// Estas rutas sirven tanto a la interfaz web (sesión) como a la app móvil
+// (Bearer token de Sanctum). Sin el segundo guard, /api/state atrapaba la
+// petición móvil antes de que llegara a routes/api-mobile.php.
+Route::middleware(['auth:web,sanctum', 'active'])->group(function (): void {
     Route::get('/dashboard', fn () => Inertia\Inertia::render('mythic-shadows'))->name('dashboard');
     Route::get('/player-networks', [PlayerNetworksController::class, 'index'])->middleware('permission:tab.redes')->name('player-networks');
     Route::get('/my-networks', [MyNetworksController::class, 'edit'])->middleware('role:manager,player')->name('my-networks.edit');
     Route::put('/my-networks', [MyNetworksController::class, 'update'])->middleware('role:manager,player')->name('my-networks.update');
     Route::get('/clan/logo', [AdminBrandingController::class, 'logo'])->name('clan.logo');
+    Route::get('/capturas', [CaptureLibraryController::class, 'index'])->name('capture-library.index');
+    Route::get('/capturas/descargar.zip', [CaptureLibraryController::class, 'downloadZip'])->name('capture-library.zip');
+    Route::delete('/capturas/dia/{date}', [CaptureLibraryController::class, 'destroyDay'])->name('capture-library.destroy-day');
+    Route::get('/capturas/{capture}/imagen', [CaptureLibraryController::class, 'image'])->whereNumber('capture')->name('capture-library.image');
+    Route::get('/capturas/{capture}/descargar', [CaptureLibraryController::class, 'download'])->whereNumber('capture')->name('capture-library.download');
+    Route::delete('/capturas/{capture}', [CaptureLibraryController::class, 'destroy'])->whereNumber('capture')->name('capture-library.destroy');
     Route::get('/admin/branding', [AdminBrandingController::class, 'edit'])->middleware('role:admin')->name('admin.branding');
     Route::put('/admin/branding', [AdminBrandingController::class, 'update'])->middleware('role:admin')->name('admin.branding.update');
     Route::prefix('api')->middleware('throttle:120,1')->group(function (): void {

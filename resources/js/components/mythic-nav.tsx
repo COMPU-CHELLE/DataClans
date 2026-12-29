@@ -142,6 +142,9 @@ export default function MythicNav({ view, onSelect, onHelpSection }: Props) {
                         Usuarios
                     </Link>
                 )}
+                {Boolean(user.can_view_captures) && <Link href="/capturas" className={tabClass(url.startsWith('/capturas'))} style={url.startsWith('/capturas') ? { backgroundColor: branding?.primary_color, borderColor: branding?.primary_color } : undefined}>
+                    Capturas
+                </Link>}
                 {(role === 'admin' || perms['tab.redes'] !== false) && <Link href="/player-networks" className={tabClass(url.startsWith('/player-networks'))} style={url.startsWith('/player-networks') ? { backgroundColor: branding?.primary_color, borderColor: branding?.primary_color } : undefined}>
                     Redes
                 </Link>}

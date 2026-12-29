@@ -38,6 +38,15 @@ return [
             'report' => false,
         ],
 
+        // Capturas de pantalla privadas: no se exponen mediante /storage.
+        // El manager las recibe únicamente a través del endpoint protegido.
+        'private' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private'),
+            'throw' => false,
+            'report' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
