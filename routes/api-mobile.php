@@ -6,6 +6,7 @@ use App\Http\Controllers\MobileNetworksController;
 use App\Http\Controllers\GameStateController;
 use App\Http\Controllers\PlayerScheduleController;
 use App\Http\Controllers\MobileManagerController;
+use App\Http\Controllers\MyNetworksController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth:sanctum', 'active', 'throttle:120,1'])->prefix('mobile/captures')->group(function (): void {
@@ -30,6 +31,8 @@ Route::middleware(['auth:sanctum', 'active', 'throttle:120,1'])->group(function 
     Route::get('/player-tools', [PlayerScheduleController::class, 'show']);
     Route::post('/player-tools/attendance-link', [PlayerScheduleController::class, 'createAttendanceLink'])->middleware('role:manager,admin');
     Route::get('/networks', [MobileNetworksController::class, 'index']);
+    Route::get('/my-networks', [MyNetworksController::class, 'mobileEdit'])->middleware('role:manager,player');
+    Route::put('/my-networks', [MyNetworksController::class, 'mobileUpdate'])->middleware('role:manager,player');
     Route::put('/player-tools/availability', [PlayerScheduleController::class, 'updateAvailability'])->middleware('role:player');
     Route::put('/player-tools/kills', [PlayerScheduleController::class, 'submitKills'])->middleware('role:player');
     Route::put('/player-tools/kills/batch', [PlayerScheduleController::class, 'submitKillBatch'])->middleware('role:player');
